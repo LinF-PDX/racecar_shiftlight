@@ -24,18 +24,27 @@ stage6_day = [green_day green_day red_day red_day blue_day blue_day linspace(20,
 stage7_day = [green_day green_day red_day red_day blue_day blue_day blue_day blue_day blue_day blue_day red_day red_day green_day green_day zeros];
 %Night
 green_night = [20 20 20 20 20 40 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20];
-red_night = [20 20 20 20 20 20 20 20 20 20 20 20 20 40 20 20 20 20 20 20 20 20 20 20];
+red_night = [20 20 20 20 20 20 20 20 20 20 20 20 20 20 40 20 20 20 20 20 20 20 20 20];
 blue_night = [20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 40 20 20];
 rgb_night = [green_night green_night red_night red_night blue_night blue_night blue_night blue_night blue_night blue_night red_night red_night green_night green_night zeros];
 red_night_all = [red_night red_night red_night red_night red_night red_night red_night red_night red_night red_night red_night red_night red_night red_night zeros];
 
-stage1_night = [green_night linspace(20,20,288) green_night zeros];
-stage2_night = [green_night green_night linspace(20,20,240) green_night green_night zeros];
-stage3_night = [green_night green_night red_night linspace(20,20,192) red_night green_night green_night zeros];
-stage4_night = [green_night green_night red_night red_night linspace(20,20,144) red_night red_night green_night green_night zeros];
-stage5_night = [green_night green_night red_night red_night blue_night linspace(20,20,96) blue_night red_night red_night green_night green_night zeros];
-stage6_night = [green_night green_night red_night red_night blue_night blue_night linspace(20,20,48) blue_night blue_night red_night red_night green_night green_night zeros];
-stage7_night = [green_night green_night red_night red_night blue_night blue_night blue_night blue_night blue_night blue_night red_night red_night green_night green_night zeros];
+% stage1_night = [green_night linspace(20,20,288) green_night zeros];
+% stage2_night = [green_night green_night linspace(20,20,240) green_night green_night zeros];
+% stage3_night = [green_night green_night red_night linspace(20,20,192) red_night green_night green_night zeros];
+% stage4_night = [green_night green_night red_night red_night linspace(20,20,144) red_night red_night green_night green_night zeros];
+% stage5_night = [green_night green_night red_night red_night blue_night linspace(20,20,96) blue_night red_night red_night green_night green_night zeros];
+% stage6_night = [green_night green_night red_night red_night blue_night blue_night linspace(20,20,48) blue_night blue_night red_night red_night green_night green_night zeros];
+% stage7_night = [green_night green_night red_night red_night blue_night blue_night blue_night blue_night blue_night blue_night red_night red_night green_night green_night zeros];
+
+stage1_night = [red_night linspace(20,20,288) red_night zeros];
+stage2_night = [red_night red_night linspace(20,20,240) red_night red_night zeros];
+stage3_night = [red_night red_night red_night linspace(20,20,192) red_night red_night red_night zeros];
+stage4_night = [red_night red_night red_night red_night linspace(20,20,144) red_night red_night red_night red_night zeros];
+stage5_night = [red_night red_night red_night red_night red_night linspace(20,20,96) red_night red_night red_night red_night red_night zeros];
+stage6_night = [red_night red_night red_night red_night red_night red_night linspace(20,20,48) red_night red_night red_night red_night red_night red_night zeros];
+stage7_night = [red_night red_night red_night red_night red_night red_night red_night red_night red_night red_night red_night red_night red_night red_night zeros];
+
 %Dim
 red_dim = [20 20 20 20 20 20 20 20 20 20 20 20 40 40 40 20 20 20 20 20 20 20 20 20];
 red_dim1 = [20 20 20 20 20 20 20 20 20 20 20 40 40 40 40 20 20 20 20 20 20 20 20 20];
