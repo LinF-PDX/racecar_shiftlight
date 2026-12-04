@@ -7,9 +7,9 @@
  *
  * Code generated for Simulink model 'racecar_shiftlight'.
  *
- * Model version                  : 1.79
+ * Model version                  : 1.103
  * Simulink Coder version         : 23.2 (R2023b) 01-Aug-2023
- * C/C++ source code generated on : Sat Oct  4 21:01:07 2025
+ * C/C++ source code generated on : Thu Dec  3 20:02:52 2026
  *
  * Target selection: ert.tlc
  * Embedded hardware selection: Texas Instruments->C2000
@@ -22,13 +22,14 @@
 #include "racecar_shiftlight_private.h"
 #include <string.h>
 #define racecar_shif_IN_NO_ACTIVE_CHILD (0U)
+#define racecar_shift_IN_Start_Up_Check (7U)
 #define racecar_shiftlig_IN_Second_Gear (5U)
 #define racecar_shiftligh_IN_Clutch_Out (2U)
 #define racecar_shiftligh_IN_Fifth_Gear (1U)
 #define racecar_shiftligh_IN_First_Gear (2U)
 #define racecar_shiftligh_IN_Forth_Gear (3U)
 #define racecar_shiftligh_IN_Sixth_Gear (6U)
-#define racecar_shiftligh_IN_Third_Gear (7U)
+#define racecar_shiftligh_IN_Third_Gear (8U)
 #define racecar_shiftlight_IN_Clutch_In (1U)
 #define racecar_shiftlight_IN_Gear_Out (3U)
 #define racecar_shiftlight_IN_In_Fifth (1U)
@@ -42,6 +43,7 @@
 #define racecar_shiftlight_IN_No_Gear  (4U)
 #define racecar_shiftlight_IN_Off      (1U)
 #define racecar_shiftlight_IN_On       (2U)
+#define racecar_shiftlight_IN_Start_Up (5U)
 #define racecar_shiftlight_IN_To_off   (1U)
 #define racecar_shiftlight_IN_To_on    (2U)
 #define racecar_shiftlight_IN_Wait     (3U)
@@ -71,8 +73,9 @@ RT_MODEL_racecar_shiftlight_T *const racecar_shiftlight_M =
 /* Model step function */
 void racecar_shiftlight_step(void)
 {
-  real_T rtb_Divide1;
   real_T rtb_PulseGenerator;
+  real_T rtb_PulseGenerator1;
+  real32_T rtb_engine_rpm;
   int16_T i;
   int16_T rtb_shiftlight_stage;
   boolean_T rtb_AND;
@@ -297,7 +300,28 @@ void racecar_shiftlight_step(void)
 
   /* End of Outputs for S-Function (c280xcanrcv): '<Root>/CAN Receive' */
 
-  /* Chart: '<S6>/Chart' */
+  /* MATLAB Function: '<S7>/MATLAB Function' */
+  if (racecar_shiftlight_DW.t < 3.0F) {
+    racecar_shiftlight_DW.t += 0.001F;
+    if (racecar_shiftlight_DW.t > 3.0F) {
+      racecar_shiftlight_DW.t = 3.0F;
+    }
+  }
+
+  if (racecar_shiftlight_DW.t <= 1.0F) {
+    rtb_engine_rpm = 1550.0F * racecar_shiftlight_DW.t + 5200.0F;
+  } else if (racecar_shiftlight_DW.t <= 2.0F) {
+    rtb_engine_rpm = 6750.0F;
+  } else if (racecar_shiftlight_DW.t < 3.0F) {
+    rtb_engine_rpm = 6750.0F - ((racecar_shiftlight_DW.t - 1.0F) - 1.0F) *
+      1550.0F;
+  } else {
+    rtb_engine_rpm = (real32_T)racecar_shiftlight_B.CANUnpack1_o9;
+  }
+
+  /* End of MATLAB Function: '<S7>/MATLAB Function' */
+
+  /* Chart: '<S7>/Chart' */
   if (racecar_shiftlight_DW.is_active_c3_racecar_shiftlight == 0U) {
     racecar_shiftlight_DW.is_active_c3_racecar_shiftlight = 1U;
     racecar_shiftlight_DW.is_c3_racecar_shiftlight = racecar_shiftlight_IN_Init;
@@ -305,7 +329,7 @@ void racecar_shiftlight_step(void)
   } else {
     switch (racecar_shiftlight_DW.is_c3_racecar_shiftlight) {
      case racecar_shiftlight_IN_Init:
-      if (racecar_shiftlight_B.CANUnpack1_o9 >= 5400.0) {
+      if (rtb_engine_rpm >= 5400.0F) {
         racecar_shiftlight_DW.is_c3_racecar_shiftlight =
           racecar_shiftlight_IN_stage1;
         rtb_shiftlight_stage = 1;
@@ -315,11 +339,11 @@ void racecar_shiftlight_step(void)
       break;
 
      case racecar_shiftlight_IN_stage1:
-      if (racecar_shiftlight_B.CANUnpack1_o9 >= 5600.0) {
+      if (rtb_engine_rpm >= 5600.0F) {
         racecar_shiftlight_DW.is_c3_racecar_shiftlight =
           racecar_shiftlight_IN_stage2;
         rtb_shiftlight_stage = 2;
-      } else if (racecar_shiftlight_B.CANUnpack1_o9 < 5400.0) {
+      } else if (rtb_engine_rpm < 5400.0F) {
         racecar_shiftlight_DW.is_c3_racecar_shiftlight =
           racecar_shiftlight_IN_Init;
         rtb_shiftlight_stage = 0;
@@ -329,11 +353,11 @@ void racecar_shiftlight_step(void)
       break;
 
      case racecar_shiftlight_IN_stage2:
-      if (racecar_shiftlight_B.CANUnpack1_o9 < 5600.0) {
+      if (rtb_engine_rpm < 5600.0F) {
         racecar_shiftlight_DW.is_c3_racecar_shiftlight =
           racecar_shiftlight_IN_stage1;
         rtb_shiftlight_stage = 1;
-      } else if (racecar_shiftlight_B.CANUnpack1_o9 >= 5800.0) {
+      } else if (rtb_engine_rpm >= 5800.0F) {
         racecar_shiftlight_DW.is_c3_racecar_shiftlight =
           racecar_shiftlight_IN_stage3;
         rtb_shiftlight_stage = 3;
@@ -343,11 +367,11 @@ void racecar_shiftlight_step(void)
       break;
 
      case racecar_shiftlight_IN_stage3:
-      if (racecar_shiftlight_B.CANUnpack1_o9 < 5800.0) {
+      if (rtb_engine_rpm < 5800.0F) {
         racecar_shiftlight_DW.is_c3_racecar_shiftlight =
           racecar_shiftlight_IN_stage2;
         rtb_shiftlight_stage = 2;
-      } else if (racecar_shiftlight_B.CANUnpack1_o9 >= 6000.0) {
+      } else if (rtb_engine_rpm >= 6000.0F) {
         racecar_shiftlight_DW.is_c3_racecar_shiftlight =
           racecar_shiftlight_IN_stage4;
         rtb_shiftlight_stage = 4;
@@ -357,11 +381,11 @@ void racecar_shiftlight_step(void)
       break;
 
      case racecar_shiftlight_IN_stage4:
-      if (racecar_shiftlight_B.CANUnpack1_o9 < 6000.0) {
+      if (rtb_engine_rpm < 6000.0F) {
         racecar_shiftlight_DW.is_c3_racecar_shiftlight =
           racecar_shiftlight_IN_stage3;
         rtb_shiftlight_stage = 3;
-      } else if (racecar_shiftlight_B.CANUnpack1_o9 >= 6200.0) {
+      } else if (rtb_engine_rpm >= 6200.0F) {
         racecar_shiftlight_DW.is_c3_racecar_shiftlight =
           racecar_shiftlight_IN_stage5;
         rtb_shiftlight_stage = 5;
@@ -371,11 +395,11 @@ void racecar_shiftlight_step(void)
       break;
 
      case racecar_shiftlight_IN_stage5:
-      if (racecar_shiftlight_B.CANUnpack1_o9 < 6200.0) {
+      if (rtb_engine_rpm < 6200.0F) {
         racecar_shiftlight_DW.is_c3_racecar_shiftlight =
           racecar_shiftlight_IN_stage4;
         rtb_shiftlight_stage = 4;
-      } else if (racecar_shiftlight_B.CANUnpack1_o9 >= 6400.0) {
+      } else if (rtb_engine_rpm >= 6400.0F) {
         racecar_shiftlight_DW.is_c3_racecar_shiftlight =
           racecar_shiftlight_IN_stage6;
         rtb_shiftlight_stage = 6;
@@ -385,11 +409,11 @@ void racecar_shiftlight_step(void)
       break;
 
      case racecar_shiftlight_IN_stage6:
-      if (racecar_shiftlight_B.CANUnpack1_o9 < 6400.0) {
+      if (rtb_engine_rpm < 6400.0F) {
         racecar_shiftlight_DW.is_c3_racecar_shiftlight =
           racecar_shiftlight_IN_stage5;
         rtb_shiftlight_stage = 5;
-      } else if (racecar_shiftlight_B.CANUnpack1_o9 >= 6600.0) {
+      } else if (rtb_engine_rpm >= 6600.0F) {
         racecar_shiftlight_DW.is_c3_racecar_shiftlight =
           racecar_shiftlight_IN_stage7;
         rtb_shiftlight_stage = 7;
@@ -399,11 +423,11 @@ void racecar_shiftlight_step(void)
       break;
 
      case racecar_shiftlight_IN_stage7:
-      if (racecar_shiftlight_B.CANUnpack1_o9 < 6600.0) {
+      if (rtb_engine_rpm < 6600.0F) {
         racecar_shiftlight_DW.is_c3_racecar_shiftlight =
           racecar_shiftlight_IN_stage6;
         rtb_shiftlight_stage = 6;
-      } else if (racecar_shiftlight_B.CANUnpack1_o9 >= 6800.0) {
+      } else if (rtb_engine_rpm >= 6800.0F) {
         racecar_shiftlight_DW.is_c3_racecar_shiftlight =
           racecar_shiftlight_IN_stage8;
         rtb_shiftlight_stage = 8;
@@ -414,7 +438,7 @@ void racecar_shiftlight_step(void)
 
      default:
       /* case IN_stage8: */
-      if (racecar_shiftlight_B.CANUnpack1_o9 < 6800.0) {
+      if (rtb_engine_rpm < 6800.0F) {
         racecar_shiftlight_DW.is_c3_racecar_shiftlight =
           racecar_shiftlight_IN_stage7;
         rtb_shiftlight_stage = 7;
@@ -425,91 +449,338 @@ void racecar_shiftlight_step(void)
     }
   }
 
-  /* End of Chart: '<S6>/Chart' */
+  /* End of Chart: '<S7>/Chart' */
 
-  /* DiscretePulseGenerator: '<S6>/Pulse Generator' */
-  rtb_PulseGenerator = (racecar_shiftlight_DW.clockTickCounter <
-                        racecar_shiftlight_P.PulseGenerator_Duty) &&
+  /* DiscretePulseGenerator: '<S7>/Pulse Generator1' */
+  rtb_PulseGenerator1 = (racecar_shiftlight_DW.clockTickCounter <
+    racecar_shiftlight_P.PulseGenerator1_Duty) &&
     (racecar_shiftlight_DW.clockTickCounter >= 0L) ?
-    racecar_shiftlight_P.PulseGenerator_Amp : 0.0;
+    racecar_shiftlight_P.PulseGenerator1_Amp : 0.0;
   if (racecar_shiftlight_DW.clockTickCounter >=
-      racecar_shiftlight_P.PulseGenerator_Period - 1.0) {
+      racecar_shiftlight_P.PulseGenerator1_Period - 1.0) {
     racecar_shiftlight_DW.clockTickCounter = 0L;
   } else {
     racecar_shiftlight_DW.clockTickCounter++;
   }
 
-  /* End of DiscretePulseGenerator: '<S6>/Pulse Generator' */
+  /* End of DiscretePulseGenerator: '<S7>/Pulse Generator1' */
 
-  /* MultiPortSwitch: '<S6>/Multiport Switch' incorporates:
-   *  Constant: '<S6>/Constant10'
-   *  Constant: '<S6>/Constant11'
-   *  Constant: '<S6>/Constant2'
-   *  Constant: '<S6>/Constant3'
-   *  Constant: '<S6>/Constant5'
-   *  Constant: '<S6>/Constant6'
-   *  Constant: '<S6>/Constant7'
-   *  Constant: '<S6>/Constant9'
-   *  DataStoreWrite: '<S6>/Data Store Write'
-   */
-  for (i = 0; i < 396; i++) {
-    switch (rtb_shiftlight_stage) {
-     case 1:
-      duty_cycle_table[i] = racecar_shiftlight_P.stage1_day[i];
-      break;
+  /* S-Function (c280xcanrcv): '<Root>/CAN Receive4' */
+  {
+    unsigned char ucRXMsgData[8]= { 0, 0, 0, 0, 0, 0, 0, 0 };
 
-     case 2:
-      duty_cycle_table[i] = racecar_shiftlight_P.stage2_day[i];
-      break;
+    uint16_T status = 0;
+    CAN_MsgFrameType frameType;
+    uint32_T messageID = 0;
+    uint32_T reqNewDataRegValue = (((uint32_T)0x1)<<4);
+    uint32_T newDataReg = CAN_getNewDataFlags(CANB_BASE) & reqNewDataRegValue;
+    if (newDataReg == reqNewDataRegValue) {
+      status = CAN_readMessageWithID(CANB_BASE, 5, &frameType, &messageID,
+        (uint16_T*)ucRXMsgData);
+    }
 
-     case 3:
-      duty_cycle_table[i] = racecar_shiftlight_P.stage3_day[i];
-      break;
+    if ((newDataReg == reqNewDataRegValue)&&(status > 0)) {
+      racecar_shiftlight_B.CANReceive4_o2.Extended = frameType;
+      racecar_shiftlight_B.CANReceive4_o2.Length = ((HWREG(CANB_BASE +
+        CAN_O_IF2MCTL)) & CAN_IF2MCTL_DLC_M);
+      racecar_shiftlight_B.CANReceive4_o2.ID = messageID;
+      racecar_shiftlight_B.CANReceive4_o2.Data[0] = ucRXMsgData[0];
+      racecar_shiftlight_B.CANReceive4_o2.Data[1] = ucRXMsgData[1];
+      racecar_shiftlight_B.CANReceive4_o2.Data[2] = ucRXMsgData[2];
+      racecar_shiftlight_B.CANReceive4_o2.Data[3] = ucRXMsgData[3];
+      racecar_shiftlight_B.CANReceive4_o2.Data[4] = ucRXMsgData[4];
+      racecar_shiftlight_B.CANReceive4_o2.Data[5] = ucRXMsgData[5];
+      racecar_shiftlight_B.CANReceive4_o2.Data[6] = ucRXMsgData[6];
+      racecar_shiftlight_B.CANReceive4_o2.Data[7] = ucRXMsgData[7];
 
-     case 4:
-      duty_cycle_table[i] = racecar_shiftlight_P.stage4_day[i];
-      break;
+      /* -- Call CAN RX Fcn-Call_0 -- */
 
-     case 5:
-      duty_cycle_table[i] = racecar_shiftlight_P.stage5_day[i];
-      break;
+      /* Output and update for function-call system: '<Root>/Function-Call Subsystem4' */
 
-     case 6:
-      duty_cycle_table[i] = racecar_shiftlight_P.stage6_day[i];
-      break;
+      /* S-Function (scanunpack): '<S4>/CAN Unpack1' */
+      {
+        /* S-Function (scanunpack): '<S4>/CAN Unpack1' */
+        if ((8 == racecar_shiftlight_B.CANReceive4_o2.Length) &&
+            (racecar_shiftlight_B.CANReceive4_o2.ID != INVALID_CAN_ID) ) {
+          if ((356 == racecar_shiftlight_B.CANReceive4_o2.ID) && (0U ==
+               racecar_shiftlight_B.CANReceive4_o2.Extended) ) {
+            {
+              /* --------------- START Unpacking signal 0 ------------------
+               *  startBit                = 1
+               *  length                  = 1
+               *  desiredSignalByteLayout = LITTLEENDIAN
+               *  dataType                = UNSIGNED
+               *  factor                  = 1.0
+               *  offset                  = 0.0
+               * -----------------------------------------------------------------------*/
+              {
+                real_T outValue = 0;
 
-     case 7:
-      duty_cycle_table[i] = racecar_shiftlight_P.stage7_day[i];
-      break;
+                {
+                  uint16_T unpackedValue = 0;
 
-     case 8:
-      /* Switch: '<S6>/Switch' incorporates:
-       *  Constant: '<S6>/Constant4'
-       *  Constant: '<S6>/Constant8'
-       *  DataStoreWrite: '<S6>/Data Store Write'
-       */
-      if (rtb_PulseGenerator > racecar_shiftlight_P.Switch_Threshold) {
-        duty_cycle_table[i] = racecar_shiftlight_P.red_day_all[i];
-      } else {
-        duty_cycle_table[i] = racecar_shiftlight_P.all_off[i];
+                  {
+                    uint16_T tempValue = (uint16_T) (0);
+
+                    {
+                      tempValue = tempValue | (uint16_T)((uint16_T)((uint16_T)
+                        (racecar_shiftlight_B.CANReceive4_o2.Data[0]) &
+                        (uint16_T)(0x2U)) >> 1);
+                    }
+
+                    unpackedValue = tempValue;
+                  }
+
+                  outValue = (real_T) (unpackedValue);
+                }
+
+                {
+                  real_T result = (real_T) outValue;
+                  racecar_shiftlight_B.CANUnpack1 = result;
+                }
+              }
+            }
+          }
+        }
       }
-
-      /* End of Switch: '<S6>/Switch' */
-      break;
-
-     default:
-      duty_cycle_table[i] = racecar_shiftlight_P.all_off[i];
-      break;
     }
   }
 
-  /* End of MultiPortSwitch: '<S6>/Multiport Switch' */
+  /* End of Outputs for S-Function (c280xcanrcv): '<Root>/CAN Receive4' */
 
-  /* Product: '<S5>/Divide1' incorporates:
-   *  Constant: '<S5>/Constant1'
-   *  Gain: '<S5>/Multiply1'
+  /* DiscretePulseGenerator: '<S7>/Pulse Generator' */
+  rtb_PulseGenerator = (racecar_shiftlight_DW.clockTickCounter_c <
+                        racecar_shiftlight_P.PulseGenerator_Duty) &&
+    (racecar_shiftlight_DW.clockTickCounter_c >= 0L) ?
+    racecar_shiftlight_P.PulseGenerator_Amp : 0.0;
+  if (racecar_shiftlight_DW.clockTickCounter_c >=
+      racecar_shiftlight_P.PulseGenerator_Period - 1.0) {
+    racecar_shiftlight_DW.clockTickCounter_c = 0L;
+  } else {
+    racecar_shiftlight_DW.clockTickCounter_c++;
+  }
+
+  /* End of DiscretePulseGenerator: '<S7>/Pulse Generator' */
+
+  /* Switch: '<S7>/Switch1' */
+  if (racecar_shiftlight_B.CANUnpack1 > racecar_shiftlight_P.Switch1_Threshold)
+  {
+    for (i = 0; i < 396; i++) {
+      /* MultiPortSwitch: '<S7>/Multiport Switch2' */
+      switch (rtb_shiftlight_stage) {
+       case 1:
+        /* DataStoreWrite: '<S7>/Data Store Write' incorporates:
+         *  Constant: '<S7>/Constant15'
+         */
+        duty_cycle_table[i] = racecar_shiftlight_P.stage1_night[i];
+        break;
+
+       case 2:
+        /* DataStoreWrite: '<S7>/Data Store Write' incorporates:
+         *  Constant: '<S7>/Constant16'
+         */
+        duty_cycle_table[i] = racecar_shiftlight_P.stage2_night[i];
+        break;
+
+       case 3:
+        /* DataStoreWrite: '<S7>/Data Store Write' incorporates:
+         *  Constant: '<S7>/Constant17'
+         */
+        duty_cycle_table[i] = racecar_shiftlight_P.stage3_night[i];
+        break;
+
+       case 4:
+        /* DataStoreWrite: '<S7>/Data Store Write' incorporates:
+         *  Constant: '<S7>/Constant19'
+         */
+        duty_cycle_table[i] = racecar_shiftlight_P.stage4_night[i];
+        break;
+
+       case 5:
+        /* DataStoreWrite: '<S7>/Data Store Write' incorporates:
+         *  Constant: '<S7>/Constant20'
+         */
+        duty_cycle_table[i] = racecar_shiftlight_P.stage5_night[i];
+        break;
+
+       case 6:
+        /* DataStoreWrite: '<S7>/Data Store Write' incorporates:
+         *  Constant: '<S7>/Constant21'
+         */
+        duty_cycle_table[i] = racecar_shiftlight_P.stage6_night[i];
+        break;
+
+       case 7:
+        /* DataStoreWrite: '<S7>/Data Store Write' incorporates:
+         *  Constant: '<S7>/Constant18'
+         */
+        duty_cycle_table[i] = racecar_shiftlight_P.stage7_night[i];
+        break;
+
+       case 8:
+        /* Switch: '<S7>/Switch2' */
+        if (rtb_PulseGenerator1 > racecar_shiftlight_P.Switch2_Threshold) {
+          /* DataStoreWrite: '<S7>/Data Store Write' incorporates:
+           *  Constant: '<S7>/Constant23'
+           */
+          duty_cycle_table[i] = racecar_shiftlight_P.red_night_all[i];
+        } else {
+          /* DataStoreWrite: '<S7>/Data Store Write' incorporates:
+           *  Constant: '<S7>/Constant24'
+           */
+          duty_cycle_table[i] = racecar_shiftlight_P.all_off[i];
+        }
+
+        /* End of Switch: '<S7>/Switch2' */
+        break;
+
+       default:
+        /* DataStoreWrite: '<S7>/Data Store Write' incorporates:
+         *  Constant: '<S7>/Constant22'
+         */
+        duty_cycle_table[i] = racecar_shiftlight_P.all_off[i];
+        break;
+      }
+
+      /* End of MultiPortSwitch: '<S7>/Multiport Switch2' */
+    }
+  } else {
+    for (i = 0; i < 396; i++) {
+      /* MultiPortSwitch: '<S7>/Multiport Switch' */
+      switch (rtb_shiftlight_stage) {
+       case 1:
+        /* DataStoreWrite: '<S7>/Data Store Write' incorporates:
+         *  Constant: '<S7>/Constant2'
+         */
+        duty_cycle_table[i] = racecar_shiftlight_P.stage1_day[i];
+        break;
+
+       case 2:
+        /* DataStoreWrite: '<S7>/Data Store Write' incorporates:
+         *  Constant: '<S7>/Constant3'
+         */
+        duty_cycle_table[i] = racecar_shiftlight_P.stage2_day[i];
+        break;
+
+       case 3:
+        /* DataStoreWrite: '<S7>/Data Store Write' incorporates:
+         *  Constant: '<S7>/Constant5'
+         */
+        duty_cycle_table[i] = racecar_shiftlight_P.stage3_day[i];
+        break;
+
+       case 4:
+        /* DataStoreWrite: '<S7>/Data Store Write' incorporates:
+         *  Constant: '<S7>/Constant6'
+         */
+        duty_cycle_table[i] = racecar_shiftlight_P.stage4_day[i];
+        break;
+
+       case 5:
+        /* DataStoreWrite: '<S7>/Data Store Write' incorporates:
+         *  Constant: '<S7>/Constant7'
+         */
+        duty_cycle_table[i] = racecar_shiftlight_P.stage5_day[i];
+        break;
+
+       case 6:
+        /* DataStoreWrite: '<S7>/Data Store Write' incorporates:
+         *  Constant: '<S7>/Constant9'
+         */
+        duty_cycle_table[i] = racecar_shiftlight_P.stage6_day[i];
+        break;
+
+       case 7:
+        /* DataStoreWrite: '<S7>/Data Store Write' incorporates:
+         *  Constant: '<S7>/Constant10'
+         */
+        duty_cycle_table[i] = racecar_shiftlight_P.stage7_day[i];
+        break;
+
+       case 8:
+        /* Switch: '<S7>/Switch' */
+        if (rtb_PulseGenerator > racecar_shiftlight_P.Switch_Threshold) {
+          /* DataStoreWrite: '<S7>/Data Store Write' incorporates:
+           *  Constant: '<S7>/Constant4'
+           */
+          duty_cycle_table[i] = racecar_shiftlight_P.red_day_all[i];
+        } else {
+          /* DataStoreWrite: '<S7>/Data Store Write' incorporates:
+           *  Constant: '<S7>/Constant8'
+           */
+          duty_cycle_table[i] = racecar_shiftlight_P.all_off[i];
+        }
+
+        /* End of Switch: '<S7>/Switch' */
+        break;
+
+       default:
+        /* DataStoreWrite: '<S7>/Data Store Write' incorporates:
+         *  Constant: '<S7>/Constant11'
+         */
+        duty_cycle_table[i] = racecar_shiftlight_P.all_off[i];
+        break;
+      }
+
+      /* End of MultiPortSwitch: '<S7>/Multiport Switch' */
+    }
+  }
+
+  /* End of Switch: '<S7>/Switch1' */
+
+  /* DiscretePulseGenerator: '<Root>/7seg_night' */
+  racecar_shiftlight_B.Switch = (racecar_shiftlight_DW.clockTickCounter_f <
+    racecar_shiftlight_P.useg_night_Duty) &&
+    (racecar_shiftlight_DW.clockTickCounter_f >= 0L) ?
+    racecar_shiftlight_P.useg_night_Amp : 0.0;
+
+  /* DiscretePulseGenerator: '<Root>/7seg_night' */
+  if (racecar_shiftlight_DW.clockTickCounter_f >=
+      racecar_shiftlight_P.useg_night_Period - 1.0) {
+    racecar_shiftlight_DW.clockTickCounter_f = 0L;
+  } else {
+    racecar_shiftlight_DW.clockTickCounter_f++;
+  }
+
+  /* DiscretePulseGenerator: '<Root>/7seg_day' */
+  rtb_PulseGenerator = (racecar_shiftlight_DW.clockTickCounter_g <
+                        racecar_shiftlight_P.useg_day_Duty) &&
+    (racecar_shiftlight_DW.clockTickCounter_g >= 0L) ?
+    racecar_shiftlight_P.useg_day_Amp : 0.0;
+  if (racecar_shiftlight_DW.clockTickCounter_g >=
+      racecar_shiftlight_P.useg_day_Period - 1.0) {
+    racecar_shiftlight_DW.clockTickCounter_g = 0L;
+  } else {
+    racecar_shiftlight_DW.clockTickCounter_g++;
+  }
+
+  /* End of DiscretePulseGenerator: '<Root>/7seg_day' */
+
+  /* Switch: '<Root>/Switch' */
+  if (!(racecar_shiftlight_B.CANUnpack1 >
+        racecar_shiftlight_P.Switch_Threshold_d)) {
+    /* DiscretePulseGenerator: '<Root>/7seg_night' incorporates:
+     *  Switch: '<Root>/Switch'
+     */
+    racecar_shiftlight_B.Switch = rtb_PulseGenerator;
+  }
+
+  /* End of Switch: '<Root>/Switch' */
+
+  /* S-Function (c280xgpio_do): '<Root>/7seg_brightness_pwm' */
+  {
+    if (racecar_shiftlight_B.Switch) {
+      GpioDataRegs.GPESET.bit.GPIO130 = 1U;
+    } else {
+      GpioDataRegs.GPECLEAR.bit.GPIO130 = 1U;
+    }
+  }
+
+  /* Product: '<S6>/Divide1' incorporates:
+   *  Constant: '<S6>/Constant1'
+   *  Gain: '<S6>/Multiply1'
    */
-  rtb_Divide1 = racecar_shiftlight_P.Multiply1_Gain *
+  rtb_PulseGenerator = racecar_shiftlight_P.Multiply1_Gain *
     racecar_shiftlight_B.CANUnpack1_o9 / racecar_shiftlight_P.Constant1_Value;
 
   /* S-Function (c280xcanrcv): '<Root>/CAN Receive3' */
@@ -681,62 +952,17 @@ void racecar_shiftlight_step(void)
   /* Gain: '<Root>/Gain1' incorporates:
    *  Sum: '<Root>/Add1'
    */
-  rtb_PulseGenerator = (racecar_shiftlight_B.ws_fl + racecar_shiftlight_B.ws_fr)
+  rtb_PulseGenerator1 = (racecar_shiftlight_B.ws_fl + racecar_shiftlight_B.ws_fr)
     * racecar_shiftlight_P.Gain1_Gain;
 
-  /* Product: '<S5>/Divide2' incorporates:
-   *  Constant: '<S5>/Constant'
-   *  Gain: '<S5>/Multiply'
-   *  Gain: '<S5>/Multiply2'
-   *  Product: '<S5>/Divide'
+  /* Product: '<S6>/Divide2' incorporates:
+   *  Constant: '<S6>/Constant'
+   *  Gain: '<S6>/Multiply'
+   *  Gain: '<S6>/Multiply2'
+   *  Product: '<S6>/Divide'
    */
-  rtb_Divide1 /= racecar_shiftlight_P.Multiply_Gain * rtb_PulseGenerator /
-    racecar_shiftlight_P.tire_radius * racecar_shiftlight_P.final_drive_ratio;
-
-  /* Logic: '<S12>/AND' incorporates:
-   *  Constant: '<S12>/Lower Limit'
-   *  Constant: '<S12>/Upper Limit'
-   *  RelationalOperator: '<S12>/Lower Test'
-   *  RelationalOperator: '<S12>/Upper Test'
-   */
-  rtb_AND = ((racecar_shiftlight_P.checksecond_lowlimit <= rtb_Divide1) &&
-             (rtb_Divide1 <= racecar_shiftlight_P.checksecond_uplimit));
-
-  /* Logic: '<S10>/AND' incorporates:
-   *  Constant: '<S10>/Lower Limit'
-   *  Constant: '<S10>/Upper Limit'
-   *  RelationalOperator: '<S10>/Lower Test'
-   *  RelationalOperator: '<S10>/Upper Test'
-   */
-  rtb_AND_j = ((racecar_shiftlight_P.checkfirst_lowlimit <= rtb_Divide1) &&
-               (rtb_Divide1 <= racecar_shiftlight_P.checkfirst_uplimit));
-
-  /* Logic: '<S14>/AND' incorporates:
-   *  Constant: '<S14>/Lower Limit'
-   *  Constant: '<S14>/Upper Limit'
-   *  RelationalOperator: '<S14>/Lower Test'
-   *  RelationalOperator: '<S14>/Upper Test'
-   */
-  rtb_AND_o = ((racecar_shiftlight_P.checkthird_lowlimit <= rtb_Divide1) &&
-               (rtb_Divide1 <= racecar_shiftlight_P.checkthird_uplimit));
-
-  /* Logic: '<S11>/AND' incorporates:
-   *  Constant: '<S11>/Lower Limit'
-   *  Constant: '<S11>/Upper Limit'
-   *  RelationalOperator: '<S11>/Lower Test'
-   *  RelationalOperator: '<S11>/Upper Test'
-   */
-  rtb_AND_n = ((racecar_shiftlight_P.checkforth_lowlimit <= rtb_Divide1) &&
-               (rtb_Divide1 <= racecar_shiftlight_P.checkforth_uplimit));
-
-  /* Logic: '<S9>/AND' incorporates:
-   *  Constant: '<S9>/Lower Limit'
-   *  Constant: '<S9>/Upper Limit'
-   *  RelationalOperator: '<S9>/Lower Test'
-   *  RelationalOperator: '<S9>/Upper Test'
-   */
-  rtb_AND_fd = ((racecar_shiftlight_P.checkfifth_lowlimit <= rtb_Divide1) &&
-                (rtb_Divide1 <= racecar_shiftlight_P.checkfifth_uplimit));
+  rtb_PulseGenerator /= racecar_shiftlight_P.Multiply_Gain * rtb_PulseGenerator1
+    / racecar_shiftlight_P.tire_radius * racecar_shiftlight_P.final_drive_ratio;
 
   /* Logic: '<S13>/AND' incorporates:
    *  Constant: '<S13>/Lower Limit'
@@ -744,8 +970,54 @@ void racecar_shiftlight_step(void)
    *  RelationalOperator: '<S13>/Lower Test'
    *  RelationalOperator: '<S13>/Upper Test'
    */
-  rtb_AND_g = ((racecar_shiftlight_P.checksixth_lowlimit <= rtb_Divide1) &&
-               (rtb_Divide1 <= racecar_shiftlight_P.checksixth_uplimit));
+  rtb_AND = ((racecar_shiftlight_P.checksecond_lowlimit <= rtb_PulseGenerator) &&
+             (rtb_PulseGenerator <= racecar_shiftlight_P.checksecond_uplimit));
+
+  /* Logic: '<S11>/AND' incorporates:
+   *  Constant: '<S11>/Lower Limit'
+   *  Constant: '<S11>/Upper Limit'
+   *  RelationalOperator: '<S11>/Lower Test'
+   *  RelationalOperator: '<S11>/Upper Test'
+   */
+  rtb_AND_j = ((racecar_shiftlight_P.checkfirst_lowlimit <= rtb_PulseGenerator) &&
+               (rtb_PulseGenerator <= racecar_shiftlight_P.checkfirst_uplimit));
+
+  /* Logic: '<S15>/AND' incorporates:
+   *  Constant: '<S15>/Lower Limit'
+   *  Constant: '<S15>/Upper Limit'
+   *  RelationalOperator: '<S15>/Lower Test'
+   *  RelationalOperator: '<S15>/Upper Test'
+   */
+  rtb_AND_o = ((racecar_shiftlight_P.checkthird_lowlimit <= rtb_PulseGenerator) &&
+               (rtb_PulseGenerator <= racecar_shiftlight_P.checkthird_uplimit));
+
+  /* Logic: '<S12>/AND' incorporates:
+   *  Constant: '<S12>/Lower Limit'
+   *  Constant: '<S12>/Upper Limit'
+   *  RelationalOperator: '<S12>/Lower Test'
+   *  RelationalOperator: '<S12>/Upper Test'
+   */
+  rtb_AND_n = ((racecar_shiftlight_P.checkforth_lowlimit <= rtb_PulseGenerator) &&
+               (rtb_PulseGenerator <= racecar_shiftlight_P.checkforth_uplimit));
+
+  /* Logic: '<S10>/AND' incorporates:
+   *  Constant: '<S10>/Lower Limit'
+   *  Constant: '<S10>/Upper Limit'
+   *  RelationalOperator: '<S10>/Lower Test'
+   *  RelationalOperator: '<S10>/Upper Test'
+   */
+  rtb_AND_fd = ((racecar_shiftlight_P.checkfifth_lowlimit <= rtb_PulseGenerator)
+                && (rtb_PulseGenerator <=
+                    racecar_shiftlight_P.checkfifth_uplimit));
+
+  /* Logic: '<S14>/AND' incorporates:
+   *  Constant: '<S14>/Lower Limit'
+   *  Constant: '<S14>/Upper Limit'
+   *  RelationalOperator: '<S14>/Lower Test'
+   *  RelationalOperator: '<S14>/Upper Test'
+   */
+  rtb_AND_g = ((racecar_shiftlight_P.checksixth_lowlimit <= rtb_PulseGenerator) &&
+               (rtb_PulseGenerator <= racecar_shiftlight_P.checksixth_uplimit));
 
   /* S-Function (c280xcanrcv): '<Root>/CAN Receive1' */
   {
@@ -869,13 +1141,13 @@ void racecar_shiftlight_step(void)
 
   /* End of Outputs for S-Function (c280xcanrcv): '<Root>/CAN Receive1' */
 
-  /* Logic: '<S5>/NOT' */
+  /* Logic: '<S6>/NOT' */
   rtb_NOT = !(racecar_shiftlight_B.CANUnpack1_o3 != 0.0);
 
-  /* Chart: '<S5>/clutch_debounce' */
-  if (racecar_shiftlight_DW.temporalCounter_i1 < 255U) {
-    racecar_shiftlight_DW.temporalCounter_i1 = (uint16_T)((int16_T)
-      racecar_shiftlight_DW.temporalCounter_i1 + 1) & 255U;
+  /* Chart: '<S6>/clutch_debounce' */
+  if (racecar_shiftlight_DW.temporalCounter_i1_a < 255U) {
+    racecar_shiftlight_DW.temporalCounter_i1_a = (uint16_T)((int16_T)
+      racecar_shiftlight_DW.temporalCounter_i1_a + 1) & 255U;
   }
 
   if (racecar_shiftlight_DW.is_active_c7_racecar_shiftlight == 0U) {
@@ -888,7 +1160,7 @@ void racecar_shiftlight_step(void)
       if (rtb_NOT) {
         racecar_shiftlight_DW.is_c7_racecar_shiftlight =
           racecar_shiftlight_IN_Wait;
-        racecar_shiftlight_DW.temporalCounter_i1 = 0U;
+        racecar_shiftlight_DW.temporalCounter_i1_a = 0U;
         racecar_shiftlight_DW.is_Wait = racecar_shiftlight_IN_To_on;
         rtb_shiftlight_stage = 0;
       } else {
@@ -900,7 +1172,7 @@ void racecar_shiftlight_step(void)
       if (!rtb_NOT) {
         racecar_shiftlight_DW.is_c7_racecar_shiftlight =
           racecar_shiftlight_IN_Wait;
-        racecar_shiftlight_DW.temporalCounter_i1 = 0U;
+        racecar_shiftlight_DW.temporalCounter_i1_a = 0U;
         racecar_shiftlight_DW.is_Wait = racecar_shiftlight_IN_To_off;
         rtb_shiftlight_stage = 1;
       } else {
@@ -916,7 +1188,7 @@ void racecar_shiftlight_step(void)
           racecar_shiftlight_DW.is_c7_racecar_shiftlight =
             racecar_shiftlight_IN_On;
           rtb_shiftlight_stage = 1;
-        } else if (racecar_shiftlight_DW.temporalCounter_i1 >= 200U) {
+        } else if (racecar_shiftlight_DW.temporalCounter_i1_a >= 200U) {
           racecar_shiftlight_DW.is_Wait = racecar_shif_IN_NO_ACTIVE_CHILD;
           racecar_shiftlight_DW.is_c7_racecar_shiftlight =
             racecar_shiftlight_IN_Off;
@@ -931,7 +1203,7 @@ void racecar_shiftlight_step(void)
         racecar_shiftlight_DW.is_c7_racecar_shiftlight =
           racecar_shiftlight_IN_Off;
         rtb_shiftlight_stage = 0;
-      } else if (racecar_shiftlight_DW.temporalCounter_i1 >= 200U) {
+      } else if (racecar_shiftlight_DW.temporalCounter_i1_a >= 200U) {
         racecar_shiftlight_DW.is_Wait = racecar_shif_IN_NO_ACTIVE_CHILD;
         racecar_shiftlight_DW.is_c7_racecar_shiftlight =
           racecar_shiftlight_IN_On;
@@ -943,21 +1215,21 @@ void racecar_shiftlight_step(void)
     }
   }
 
-  /* End of Chart: '<S5>/clutch_debounce' */
+  /* End of Chart: '<S6>/clutch_debounce' */
 
-  /* Chart: '<S5>/Chart' incorporates:
-   *  DataTypeConversion: '<S5>/Cast'
+  /* Chart: '<S6>/Chart' incorporates:
+   *  DataTypeConversion: '<S6>/Cast'
    */
-  if (racecar_shiftlight_DW.temporalCounter_i1_n < 255U) {
-    racecar_shiftlight_DW.temporalCounter_i1_n = (uint16_T)((int16_T)
-      racecar_shiftlight_DW.temporalCounter_i1_n + 1) & 255U;
+  if (racecar_shiftlight_DW.temporalCounter_i1 < 4095U) {
+    racecar_shiftlight_DW.temporalCounter_i1++;
   }
 
   if (racecar_shiftlight_DW.is_active_c6_racecar_shiftlight == 0U) {
     racecar_shiftlight_DW.is_active_c6_racecar_shiftlight = 1U;
+    racecar_shiftlight_DW.temporalCounter_i1 = 0U;
     racecar_shiftlight_DW.is_c6_racecar_shiftlight =
-      racecar_shiftlight_IN_Neutral;
-    rtb_shiftlight_stage = 0;
+      racecar_shiftlight_IN_Start_Up;
+    rtb_shiftlight_stage = 8;
   } else {
     switch (racecar_shiftlight_DW.is_c6_racecar_shiftlight) {
      case racecar_shiftlight_IN_Clutch_In:
@@ -995,7 +1267,7 @@ void racecar_shiftlight_step(void)
         racecar_shiftlight_DW.is_c6_racecar_shiftlight =
           racecar_shiftligh_IN_Clutch_Out;
         rtb_shiftlight_stage = 0;
-      } else if (racecar_shiftlight_DW.temporalCounter_i1_n >= 200U) {
+      } else if (racecar_shiftlight_DW.temporalCounter_i1 >= 200U) {
         racecar_shiftlight_DW.is_c6_racecar_shiftlight =
           racecar_shiftlight_IN_Neutral;
         rtb_shiftlight_stage = 0;
@@ -1005,8 +1277,8 @@ void racecar_shiftlight_step(void)
       break;
 
      case racecar_shiftligh_IN_Clutch_Out:
-      if ((rtb_shiftlight_stage == 0) && (rtb_PulseGenerator >= 5.0)) {
-        racecar_shiftlight_DW.temporalCounter_i1_n = 0U;
+      if ((rtb_shiftlight_stage == 0) && (rtb_PulseGenerator1 >= 5.0)) {
+        racecar_shiftlight_DW.temporalCounter_i1 = 0U;
         racecar_shiftlight_DW.is_c6_racecar_shiftlight =
           racecar_shiftlight_IN_Clutch_In;
         rtb_shiftlight_stage = 0;
@@ -1026,7 +1298,7 @@ void racecar_shiftlight_step(void)
          case racecar_shiftlight_IN_In_Fifth:
           if (!rtb_AND_fd) {
             racecar_shiftlight_DW.is_Gear_Out = racecar_shif_IN_NO_ACTIVE_CHILD;
-            racecar_shiftlight_DW.temporalCounter_i1_n = 0U;
+            racecar_shiftlight_DW.temporalCounter_i1 = 0U;
             racecar_shiftlight_DW.is_c6_racecar_shiftlight =
               racecar_shiftlight_IN_Clutch_In;
             rtb_shiftlight_stage = 0;
@@ -1038,7 +1310,7 @@ void racecar_shiftlight_step(void)
          case racecar_shiftlight_IN_In_First:
           if (!rtb_AND_j) {
             racecar_shiftlight_DW.is_Gear_Out = racecar_shif_IN_NO_ACTIVE_CHILD;
-            racecar_shiftlight_DW.temporalCounter_i1_n = 0U;
+            racecar_shiftlight_DW.temporalCounter_i1 = 0U;
             racecar_shiftlight_DW.is_c6_racecar_shiftlight =
               racecar_shiftlight_IN_Clutch_In;
             rtb_shiftlight_stage = 0;
@@ -1050,7 +1322,7 @@ void racecar_shiftlight_step(void)
          case racecar_shiftlight_IN_In_Fourth:
           if (!rtb_AND_n) {
             racecar_shiftlight_DW.is_Gear_Out = racecar_shif_IN_NO_ACTIVE_CHILD;
-            racecar_shiftlight_DW.temporalCounter_i1_n = 0U;
+            racecar_shiftlight_DW.temporalCounter_i1 = 0U;
             racecar_shiftlight_DW.is_c6_racecar_shiftlight =
               racecar_shiftlight_IN_Clutch_In;
             rtb_shiftlight_stage = 0;
@@ -1062,7 +1334,7 @@ void racecar_shiftlight_step(void)
          case racecar_shiftlight_IN_In_Second:
           if (!rtb_AND) {
             racecar_shiftlight_DW.is_Gear_Out = racecar_shif_IN_NO_ACTIVE_CHILD;
-            racecar_shiftlight_DW.temporalCounter_i1_n = 0U;
+            racecar_shiftlight_DW.temporalCounter_i1 = 0U;
             racecar_shiftlight_DW.is_c6_racecar_shiftlight =
               racecar_shiftlight_IN_Clutch_In;
             rtb_shiftlight_stage = 0;
@@ -1074,7 +1346,7 @@ void racecar_shiftlight_step(void)
          case racecar_shiftlight_IN_In_Sixth:
           if (!rtb_AND_g) {
             racecar_shiftlight_DW.is_Gear_Out = racecar_shif_IN_NO_ACTIVE_CHILD;
-            racecar_shiftlight_DW.temporalCounter_i1_n = 0U;
+            racecar_shiftlight_DW.temporalCounter_i1 = 0U;
             racecar_shiftlight_DW.is_c6_racecar_shiftlight =
               racecar_shiftlight_IN_Clutch_In;
             rtb_shiftlight_stage = 0;
@@ -1087,7 +1359,7 @@ void racecar_shiftlight_step(void)
           /* case IN_In_Third: */
           if (!rtb_AND_o) {
             racecar_shiftlight_DW.is_Gear_Out = racecar_shif_IN_NO_ACTIVE_CHILD;
-            racecar_shiftlight_DW.temporalCounter_i1_n = 0U;
+            racecar_shiftlight_DW.temporalCounter_i1 = 0U;
             racecar_shiftlight_DW.is_c6_racecar_shiftlight =
               racecar_shiftlight_IN_Clutch_In;
             rtb_shiftlight_stage = 0;
@@ -1099,8 +1371,7 @@ void racecar_shiftlight_step(void)
       }
       break;
 
-     default:
-      /* case IN_Neutral: */
+     case racecar_shiftlight_IN_Neutral:
       if (rtb_shiftlight_stage != 0) {
         racecar_shiftlight_DW.is_c6_racecar_shiftlight =
           racecar_shiftligh_IN_Clutch_Out;
@@ -1109,12 +1380,23 @@ void racecar_shiftlight_step(void)
         rtb_shiftlight_stage = 0;
       }
       break;
+
+     default:
+      /* case IN_Start_Up: */
+      if (racecar_shiftlight_DW.temporalCounter_i1 >= 3000U) {
+        racecar_shiftlight_DW.is_c6_racecar_shiftlight =
+          racecar_shiftlight_IN_Neutral;
+        rtb_shiftlight_stage = 0;
+      } else {
+        rtb_shiftlight_stage = 8;
+      }
+      break;
     }
   }
 
-  /* End of Chart: '<S5>/Chart' */
+  /* End of Chart: '<S6>/Chart' */
 
-  /* Chart: '<S4>/Chart' */
+  /* Chart: '<S5>/Chart' */
   if (racecar_shiftlight_DW.is_active_c8_racecar_shiftlight == 0U) {
     racecar_shiftlight_DW.is_active_c8_racecar_shiftlight = 1U;
     racecar_shiftlight_DW.is_c8_racecar_shiftlight =
@@ -1216,6 +1498,13 @@ void racecar_shiftlight_step(void)
         racecar_shiftlight_B.D1_IN = 0.0;
         racecar_shiftlight_B.D2_IN = 0.0;
         racecar_shiftlight_B.D3_IN = 1.0;
+      } else if (rtb_shiftlight_stage == 8) {
+        racecar_shiftlight_DW.is_c8_racecar_shiftlight =
+          racecar_shift_IN_Start_Up_Check;
+        racecar_shiftlight_B.D0_IN = 1.0;
+        racecar_shiftlight_B.D1_IN = 1.0;
+        racecar_shiftlight_B.D2_IN = 1.0;
+        racecar_shiftlight_B.D3_IN = 0.0;
       } else {
         racecar_shiftlight_B.D0_IN = 0.0;
         racecar_shiftlight_B.D1_IN = 0.0;
@@ -1256,6 +1545,22 @@ void racecar_shiftlight_step(void)
       }
       break;
 
+     case racecar_shift_IN_Start_Up_Check:
+      if (rtb_shiftlight_stage != 8) {
+        racecar_shiftlight_DW.is_c8_racecar_shiftlight =
+          racecar_shiftlight_IN_No_Gear;
+        racecar_shiftlight_B.D0_IN = 0.0;
+        racecar_shiftlight_B.D1_IN = 0.0;
+        racecar_shiftlight_B.D2_IN = 0.0;
+        racecar_shiftlight_B.D3_IN = 0.0;
+      } else {
+        racecar_shiftlight_B.D0_IN = 1.0;
+        racecar_shiftlight_B.D1_IN = 1.0;
+        racecar_shiftlight_B.D2_IN = 1.0;
+        racecar_shiftlight_B.D3_IN = 0.0;
+      }
+      break;
+
      default:
       /* case IN_Third_Gear: */
       if (rtb_shiftlight_stage != 3) {
@@ -1275,7 +1580,7 @@ void racecar_shiftlight_step(void)
     }
   }
 
-  /* End of Chart: '<S4>/Chart' */
+  /* End of Chart: '<S5>/Chart' */
 
   /* S-Function (c280xgpio_do): '<Root>/Digital Output2' */
   {
@@ -1350,6 +1655,7 @@ void racecar_shiftlight_initialize(void)
 
   {
     racecar_shiftlight_B.CANReceive_o2 = CAN_DATATYPE_GROUND;
+    racecar_shiftlight_B.CANReceive4_o2 = CAN_DATATYPE_GROUND;
     racecar_shiftlight_B.CANReceive3_o2 = CAN_DATATYPE_GROUND;
     racecar_shiftlight_B.CANReceive1_o2 = CAN_DATATYPE_GROUND;
   }
@@ -1362,8 +1668,23 @@ void racecar_shiftlight_initialize(void)
   (void) memset(&duty_cycle_table, 0,
                 396U*sizeof(uint16_T));
 
-  /* Start for DiscretePulseGenerator: '<S6>/Pulse Generator' */
+  /* Start for DiscretePulseGenerator: '<S7>/Pulse Generator1' */
   racecar_shiftlight_DW.clockTickCounter = 0L;
+
+  /* Start for DiscretePulseGenerator: '<S7>/Pulse Generator' */
+  racecar_shiftlight_DW.clockTickCounter_c = 0L;
+
+  /* Start for DiscretePulseGenerator: '<Root>/7seg_night' */
+  racecar_shiftlight_DW.clockTickCounter_f = 0L;
+
+  /* Start for DiscretePulseGenerator: '<Root>/7seg_day' */
+  racecar_shiftlight_DW.clockTickCounter_g = 0L;
+
+  /* Start for S-Function (c280xgpio_do): '<Root>/7seg_brightness_pwm' */
+  EALLOW;
+  GpioCtrlRegs.GPEMUX1.all &= 0xFFFFFFCFU;
+  GpioCtrlRegs.GPEDIR.all |= 0x4U;
+  EDIS;
 
   /* Start for S-Function (c280xgpio_do): '<Root>/Digital Output2' */
   EALLOW;
@@ -1668,10 +1989,55 @@ void racecar_shiftlight_initialize(void)
 
   /* End of SystemInitialize for S-Function (c280xcanrcv): '<Root>/CAN Receive' */
 
-  /* SystemInitialize for Chart: '<S6>/Chart' */
+  /* SystemInitialize for MATLAB Function: '<S7>/MATLAB Function' */
+  racecar_shiftlight_DW.t = 0.0F;
+
+  /* SystemInitialize for Chart: '<S7>/Chart' */
   racecar_shiftlight_DW.is_active_c3_racecar_shiftlight = 0U;
   racecar_shiftlight_DW.is_c3_racecar_shiftlight =
     racecar_shif_IN_NO_ACTIVE_CHILD;
+
+  /* SystemInitialize for S-Function (c280xcanrcv): '<Root>/CAN Receive4' incorporates:
+   *  SubSystem: '<Root>/Function-Call Subsystem4'
+   */
+
+  /* System initialize for function-call system: '<Root>/Function-Call Subsystem4' */
+
+  /* Start for S-Function (scanunpack): '<S4>/CAN Unpack1' */
+
+  /*-----------S-Function Block: <S4>/CAN Unpack1 -----------------*/
+
+  /* SystemInitialize for S-Function (scanunpack): '<S4>/CAN Unpack1' incorporates:
+   *  Outport: '<S4>/headlight_status'
+   */
+  racecar_shiftlight_B.CANUnpack1 = racecar_shiftlight_P.headlight_status_Y0;
+
+  {
+    uint32_t ui32Flags;
+    ui32Flags = CAN_MSG_OBJ_NO_FLAGS;
+    CAN_setupMessageObject(CANB_BASE, 5, 0x164, CAN_MSG_FRAME_STD,
+      CAN_MSG_OBJ_TYPE_RX, 0, ui32Flags, sizeof(unsigned char) * 8);
+  }
+
+  /* Initialize out port */
+  {
+    racecar_shiftlight_B.CANReceive4_o2.Extended = 0;
+    racecar_shiftlight_B.CANReceive4_o2.Length = 8;
+    racecar_shiftlight_B.CANReceive4_o2.ID = 0x164;
+    racecar_shiftlight_B.CANReceive4_o2.Timestamp = 0;
+    racecar_shiftlight_B.CANReceive4_o2.Error = 0;
+    racecar_shiftlight_B.CANReceive4_o2.Remote = 0;
+    racecar_shiftlight_B.CANReceive4_o2.Data[0] = (uint8_T)0.0;
+    racecar_shiftlight_B.CANReceive4_o2.Data[1] = (uint8_T)0.0;
+    racecar_shiftlight_B.CANReceive4_o2.Data[2] = (uint8_T)0.0;
+    racecar_shiftlight_B.CANReceive4_o2.Data[3] = (uint8_T)0.0;
+    racecar_shiftlight_B.CANReceive4_o2.Data[4] = (uint8_T)0.0;
+    racecar_shiftlight_B.CANReceive4_o2.Data[5] = (uint8_T)0.0;
+    racecar_shiftlight_B.CANReceive4_o2.Data[6] = (uint8_T)0.0;
+    racecar_shiftlight_B.CANReceive4_o2.Data[7] = (uint8_T)0.0;
+  }
+
+  /* End of SystemInitialize for S-Function (c280xcanrcv): '<Root>/CAN Receive4' */
 
   /* SystemInitialize for S-Function (c280xcanrcv): '<Root>/CAN Receive3' incorporates:
    *  SubSystem: '<Root>/Function-Call Subsystem3'
@@ -1762,21 +2128,21 @@ void racecar_shiftlight_initialize(void)
 
   /* End of SystemInitialize for S-Function (c280xcanrcv): '<Root>/CAN Receive1' */
 
-  /* SystemInitialize for Chart: '<S5>/clutch_debounce' */
-  racecar_shiftlight_DW.temporalCounter_i1 = 0U;
+  /* SystemInitialize for Chart: '<S6>/clutch_debounce' */
+  racecar_shiftlight_DW.temporalCounter_i1_a = 0U;
   racecar_shiftlight_DW.is_active_c7_racecar_shiftlight = 0U;
   racecar_shiftlight_DW.is_c7_racecar_shiftlight =
     racecar_shif_IN_NO_ACTIVE_CHILD;
   racecar_shiftlight_DW.is_Wait = racecar_shif_IN_NO_ACTIVE_CHILD;
 
-  /* SystemInitialize for Chart: '<S5>/Chart' */
-  racecar_shiftlight_DW.temporalCounter_i1_n = 0U;
+  /* SystemInitialize for Chart: '<S6>/Chart' */
+  racecar_shiftlight_DW.temporalCounter_i1 = 0U;
   racecar_shiftlight_DW.is_active_c6_racecar_shiftlight = 0U;
   racecar_shiftlight_DW.is_c6_racecar_shiftlight =
     racecar_shif_IN_NO_ACTIVE_CHILD;
   racecar_shiftlight_DW.is_Gear_Out = racecar_shif_IN_NO_ACTIVE_CHILD;
 
-  /* SystemInitialize for Chart: '<S4>/Chart' */
+  /* SystemInitialize for Chart: '<S5>/Chart' */
   racecar_shiftlight_DW.is_active_c8_racecar_shiftlight = 0U;
   racecar_shiftlight_DW.is_c8_racecar_shiftlight =
     racecar_shif_IN_NO_ACTIVE_CHILD;

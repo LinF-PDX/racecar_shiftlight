@@ -1,10 +1,10 @@
 ******************************************************************************
              TMS320C2000 Linker PC v22.6.0                     
 ******************************************************************************
->> Linked Sat Oct  4 21:01:19 2025
+>> Linked Thu Dec  3 20:03:01 2026
 
 OUTPUT FILE NAME:   <../racecar_shiftlight.out>
-ENTRY POINT SYMBOL: "_c_int00"  address: 000825e6
+ENTRY POINT SYMBOL: "_c_int00"  address: 00082869
 
 
 MEMORY CONFIGURATION
@@ -15,7 +15,7 @@ PAGE 0:
   BEGIN                 00000000   00000002  00000000  00000002  RWIX
   RAMLS_PROG            00008000   00002000  0000003f  00001fc1  RWIX
   BEGIN_FLASH           00080000   00000002  00000002  00000000  RWIX
-  FLASHA_N              00080002   0003fffe  0000380b  0003c7f3  RWIX
+  FLASHA_N              00080002   0003fffe  0000470e  0003b8f0  RWIX
   RESET                 003fffc0   00000002  00000000  00000002  RWIX
 
 PAGE 1:
@@ -113,7 +113,7 @@ PAGE 1:
   RAMD0D1               0000b000   00001000  00000000  00001000  RWIX
   RAMGS_IPCBuffCPU1     0000c000   00001000  00000000  00001000  RWIX
   RAMGS_IPCBuffCPU2     0000d000   00001000  00000000  00001000  RWIX
-  RAMGS_DATA            0000e000   00007000  00001090  00005f70  RWIX
+  RAMGS_DATA            0000e000   00007000  00001d24  000052dc  RWIX
   CPU2TOCPU1RAM         0003f800   00000400  00000000  00000400  RWIX
   CPU1TOCPU2RAM         0003fc00   00000400  00000000  00000400  RWIX
   EMIF1                 00047000   00000800  00000028  000007d8  RWIX
@@ -602,59 +602,59 @@ CpuSysRegsFile
 *          1    0005d300    00000082     UNINITIALIZED
                   0005d300    00000082     F2837xD_GlobalVariableDefs.obj (CpuSysRegsFile)
 
-.cinit     0    000827b4    00000e5d     
-                  000827b4    00000e29     racecar_shiftlight_data.obj (.cinit)
-                  000835dd    0000000e     rts2800_fpu32.lib : exit.c.obj (.cinit)
-                  000835eb    0000000a     c2837xDBoard_Realtime_Support.obj (.cinit)
-                  000835f5    00000008     ert_main.obj (.cinit)
-                  000835fd    00000005     rts2800_fpu32.lib : _lock.c.obj (.cinit:__lock)
-                  00083602    00000005                       : _lock.c.obj (.cinit:__unlock)
-                  00083607    00000004     MW_c28xGPIO.obj (.cinit)
-                  0008360b    00000004     MW_c28xGlobalInterrupts.obj (.cinit)
-                  0008360f    00000002     --HOLE-- [fill = 0]
+.cinit     0    00082a34    00001add     
+                  00082a34    00001aa9     racecar_shiftlight_data.obj (.cinit)
+                  000844dd    0000000e     rts2800_fpu32.lib : exit.c.obj (.cinit)
+                  000844eb    0000000a     c2837xDBoard_Realtime_Support.obj (.cinit)
+                  000844f5    00000008     ert_main.obj (.cinit)
+                  000844fd    00000005     rts2800_fpu32.lib : _lock.c.obj (.cinit:__lock)
+                  00084502    00000005                       : _lock.c.obj (.cinit:__unlock)
+                  00084507    00000004     MW_c28xGPIO.obj (.cinit)
+                  0008450b    00000004     MW_c28xGlobalInterrupts.obj (.cinit)
+                  0008450f    00000002     --HOLE-- [fill = 0]
 
 .pinit     0    00080004    00000000     UNINITIALIZED
 
-.text      0    00080044    0000276d     
-                  00080044    0000095b     racecar_shiftlight.obj (.text)
-                  0008099f    00000585     F2837xD_DefaultISR.obj (.text:retain)
-                  00080f24    000004cb     can.obj (.text)
-                  000813ef    000004aa     F2837xD_SysCtrl.obj (.text)
-                  00081899    000002da     F2837xD_Ipc_Driver_Lite.obj (.text)
-                  00081b73    0000029b     c2837xDBoard_Realtime_Support.obj (.text)
-                  00081e0e    00000244     F2837xD_Gpio.obj (.text)
-                  00082052    00000188     dma.obj (.text)
-                  000821da    000000e5     c2837xDBoard_Realtime_Support.obj (.text:retain)
-                  000822bf    000000da     MW_c28xx_board.obj (.text)
-                  00082399    0000009c     MW_c28xx_can.obj (.text)
-                  00082435    0000007c     F2837xD_CpuTimers.obj (.text)
-                  000824b1    0000006f     c2837xDSchedulerTimer0.obj (.text)
-                  00082520    00000065     MW_c28xx_dma.obj (.text)
-                  00082585    00000061     ert_main.obj (.text)
-                  000825e6    00000056     rts2800_fpu32.lib : boot28.asm.obj (.text)
-                  0008263c    00000044     c2837xDSchedulerTimer0.obj (.text:retain)
-                  00082680    00000031     MW_c28xx_pwm.obj (.text)
-                  000826b1    00000029     rts2800_fpu32.lib : exit.c.obj (.text)
-                  000826da    00000028     F2837xD_PieCtrl.obj (.text)
-                  00082702    00000026     F2837xD_PieVect.obj (.text)
-                  00082728    00000024     rts2800_fpu32.lib : cpy_tbl.c.obj (.text)
-                  0008274c    0000001d                       : memcpy.c.obj (.text)
-                  00082769    00000014     MW_c28xGlobalInterrupts.obj (.text)
-                  0008277d    00000012     rts2800_fpu32.lib : args_main.c.obj (.text)
-                  0008278f    00000009                       : _lock.c.obj (.text)
-                  00082798    00000008     F2837xD_CodeStartBranch.obj (.text)
-                  000827a0    00000007     memcpy_fast.obj (.text)
-                  000827a7    00000007     rts2800_fpu32.lib : memset.c.obj (.text)
-                  000827ae    00000002                       : pre_init.c.obj (.text)
-                  000827b0    00000001                       : startup.c.obj (.text)
+.text      0    00080044    000029f0     
+                  00080044    00000bde     racecar_shiftlight.obj (.text)
+                  00080c22    00000585     F2837xD_DefaultISR.obj (.text:retain)
+                  000811a7    000004cb     can.obj (.text)
+                  00081672    000004aa     F2837xD_SysCtrl.obj (.text)
+                  00081b1c    000002da     F2837xD_Ipc_Driver_Lite.obj (.text)
+                  00081df6    0000029b     c2837xDBoard_Realtime_Support.obj (.text)
+                  00082091    00000244     F2837xD_Gpio.obj (.text)
+                  000822d5    00000188     dma.obj (.text)
+                  0008245d    000000e5     c2837xDBoard_Realtime_Support.obj (.text:retain)
+                  00082542    000000da     MW_c28xx_board.obj (.text)
+                  0008261c    0000009c     MW_c28xx_can.obj (.text)
+                  000826b8    0000007c     F2837xD_CpuTimers.obj (.text)
+                  00082734    0000006f     c2837xDSchedulerTimer0.obj (.text)
+                  000827a3    00000065     MW_c28xx_dma.obj (.text)
+                  00082808    00000061     ert_main.obj (.text)
+                  00082869    00000056     rts2800_fpu32.lib : boot28.asm.obj (.text)
+                  000828bf    00000044     c2837xDSchedulerTimer0.obj (.text:retain)
+                  00082903    00000031     MW_c28xx_pwm.obj (.text)
+                  00082934    00000029     rts2800_fpu32.lib : exit.c.obj (.text)
+                  0008295d    00000028     F2837xD_PieCtrl.obj (.text)
+                  00082985    00000026     F2837xD_PieVect.obj (.text)
+                  000829ab    00000024     rts2800_fpu32.lib : cpy_tbl.c.obj (.text)
+                  000829cf    0000001d                       : memcpy.c.obj (.text)
+                  000829ec    00000014     MW_c28xGlobalInterrupts.obj (.text)
+                  00082a00    00000012     rts2800_fpu32.lib : args_main.c.obj (.text)
+                  00082a12    00000009                       : _lock.c.obj (.text)
+                  00082a1b    00000008     F2837xD_CodeStartBranch.obj (.text)
+                  00082a23    00000007     memcpy_fast.obj (.text)
+                  00082a2a    00000007     rts2800_fpu32.lib : memset.c.obj (.text)
+                  00082a31    00000002                       : pre_init.c.obj (.text)
+                  00082a33    00000001                       : startup.c.obj (.text)
 
-.econst    0    00083614    000001c2     
-                  00083614    000001c0     F2837xD_PieVect.obj (.econst:_PieVectTableInit)
-                  000837d4    00000002     racecar_shiftlight.obj (.econst)
+.econst    0    00084514    000001c2     
+                  00084514    000001c0     F2837xD_PieVect.obj (.econst:_PieVectTableInit)
+                  000846d4    00000002     racecar_shiftlight.obj (.econst)
 
-.switch    0    000837d8    00000040     
-                  000837d8    00000024     c2837xDBoard_Realtime_Support.obj (.switch:_CPU02toCPU01IPC0IntHandler)
-                  000837fc    0000001c     c2837xDBoard_Realtime_Support.obj (.switch:_setInXBARForCPU2)
+.switch    0    000846d8    00000040     
+                  000846d8    00000024     c2837xDBoard_Realtime_Support.obj (.switch:_CPU02toCPU01IPC0IntHandler)
+                  000846fc    0000001c     c2837xDBoard_Realtime_Support.obj (.switch:_setInXBARForCPU2)
 
 .stack     1    00000122    00000400     UNINITIALIZED
                   00000122    00000400     --HOLE--
@@ -683,30 +683,30 @@ READFLAG1CPU2
 READFLAG2CPU2 
 *          0    0003f800    00000000     DSECT
 
-.ebss.1    1    0000e000    00000ff0     UNINITIALIZED
-                  0000e000    00000e26     racecar_shiftlight_data.obj (.ebss)
-                  0000ee26    00000018     F2837xD_CpuTimers.obj (.ebss)
-                  0000ee3e    00000002     rts2800_fpu32.lib : _lock.c.obj (.ebss:__lock)
-                  0000ee40    0000018c     racecar_shiftlight.obj (.ebss:_duty_cycle_table)
-                  0000efcc    00000010     can_datatype_ground.obj (.ebss)
-                  0000efdc    00000006     c2837xDBoard_Realtime_Support.obj (.ebss)
-                  0000efe2    00000006     rts2800_fpu32.lib : exit.c.obj (.ebss)
-                  0000efe8    00000004     ert_main.obj (.ebss)
-                  0000efec    00000002     rts2800_fpu32.lib : _lock.c.obj (.ebss:__unlock)
-                  0000efee    00000001     MW_c28xGPIO.obj (.ebss)
-                  0000efef    00000001     MW_c28xGlobalInterrupts.obj (.ebss)
+.ebss.1    1    0000e000    00001c70     UNINITIALIZED
+                  0000e000    00001aa6     racecar_shiftlight_data.obj (.ebss)
+                  0000faa6    00000018     F2837xD_CpuTimers.obj (.ebss)
+                  0000fabe    00000002     rts2800_fpu32.lib : _lock.c.obj (.ebss:__lock)
+                  0000fac0    0000018c     racecar_shiftlight.obj (.ebss:_duty_cycle_table)
+                  0000fc4c    00000010     can_datatype_ground.obj (.ebss)
+                  0000fc5c    00000006     c2837xDBoard_Realtime_Support.obj (.ebss)
+                  0000fc62    00000006     rts2800_fpu32.lib : exit.c.obj (.ebss)
+                  0000fc68    00000004     ert_main.obj (.ebss)
+                  0000fc6c    00000002     rts2800_fpu32.lib : _lock.c.obj (.ebss:__unlock)
+                  0000fc6e    00000001     MW_c28xGPIO.obj (.ebss)
+                  0000fc6f    00000001     MW_c28xGlobalInterrupts.obj (.ebss)
 
-.ebss.2    1    0000f000    000000a0     UNINITIALIZED
-                  0000f000    000000a0     racecar_shiftlight.obj (.ebss)
+.ebss.2    1    0000fc80    000000b4     UNINITIALIZED
+                  0000fc80    000000b4     racecar_shiftlight.obj (.ebss)
 
 MODULE SUMMARY
 
        Module                              code    initialized data   uninitialized data
        ------                              ----    ----------------   ------------------
     <current directory>
+       racecar_shiftlight_data.obj         0       6825               6822              
        F2837xD_GlobalVariableDefs.obj      0       0                  9854              
-       racecar_shiftlight_data.obj         0       3625               3622              
-       racecar_shiftlight.obj              2395    2                  556               
+       racecar_shiftlight.obj              3038    2                  576               
        F2837xD_DefaultISR.obj              1413    0                  0                 
        F2837xD_SysCtrl.obj                 1304    0                  0                 
        can.obj                             1227    0                  0                 
@@ -731,7 +731,7 @@ MODULE SUMMARY
        memcpy_fast.obj                     7       0                  0                 
        MW_c28xGPIO.obj                     0       4                  1                 
     +--+-----------------------------------+-------+------------------+--------------------+
-       Total:                              9992    4165               14084             
+       Total:                              10635   7365               17304             
                                                                                         
     C:/PROGRA~3/MATLAB/tic2000/3P778C~1.INS/TIC28X~1.INS/TI-CGT~1.LTS/lib/rts2800_fpu32.lib
        boot28.asm.obj                      86      0                  0                 
@@ -748,7 +748,7 @@ MODULE SUMMARY
                                                                                         
        Stack:                              0       0                  1024              
     +--+-----------------------------------+-------+------------------+--------------------+
-       Grand Total:                        10221   4189               15118             
+       Grand Total:                        10864   7389               18338             
 
 
 GLOBAL DATA SYMBOLS: SORTED BY DATA PAGE
@@ -909,30 +909,30 @@ address     data page           name
 
 0000e000     380 (0000e000)     _racecar_shiftlight_P
 
-0000ee26     3b8 (0000ee00)     _CpuTimer0
-0000ee2e     3b8 (0000ee00)     _CpuTimer1
-0000ee36     3b8 (0000ee00)     _CpuTimer2
-0000ee3e     3b8 (0000ee00)     __lock
+0000faa6     3ea (0000fa80)     _CpuTimer0
+0000faae     3ea (0000fa80)     _CpuTimer1
+0000fab6     3ea (0000fa80)     _CpuTimer2
+0000fabe     3ea (0000fa80)     __lock
 
-0000ee40     3b9 (0000ee40)     _duty_cycle_table
+0000fac0     3eb (0000fac0)     _duty_cycle_table
 
-0000efcc     3bf (0000efc0)     _CAN_DATATYPE_GROUND
-0000efdc     3bf (0000efc0)     _ErrorFlag
-0000efde     3bf (0000efc0)     _mwInitStart
-0000efe0     3bf (0000efc0)     _mwInitEnd
-0000efe2     3bf (0000efc0)     ___TI_enable_exit_profile_output
-0000efe4     3bf (0000efc0)     ___TI_cleanup_ptr
-0000efe6     3bf (0000efc0)     ___TI_dtors_ptr
-0000efe8     3bf (0000efc0)     _IsrOverrun
-0000efea     3bf (0000efc0)     _stopRequested
-0000efeb     3bf (0000efc0)     _runModel
-0000efec     3bf (0000efc0)     __unlock
-0000efee     3bf (0000efc0)     _GPIO_oneTimeInit
-0000efef     3bf (0000efc0)     _MW_InterruptDisableLock
+0000fc4c     3f1 (0000fc40)     _CAN_DATATYPE_GROUND
+0000fc5c     3f1 (0000fc40)     _ErrorFlag
+0000fc5e     3f1 (0000fc40)     _mwInitStart
+0000fc60     3f1 (0000fc40)     _mwInitEnd
+0000fc62     3f1 (0000fc40)     ___TI_enable_exit_profile_output
+0000fc64     3f1 (0000fc40)     ___TI_cleanup_ptr
+0000fc66     3f1 (0000fc40)     ___TI_dtors_ptr
+0000fc68     3f1 (0000fc40)     _IsrOverrun
+0000fc6a     3f1 (0000fc40)     _stopRequested
+0000fc6b     3f1 (0000fc40)     _runModel
+0000fc6c     3f1 (0000fc40)     __unlock
+0000fc6e     3f1 (0000fc40)     _GPIO_oneTimeInit
+0000fc6f     3f1 (0000fc40)     _MW_InterruptDisableLock
 
-0000f002     3c0 (0000f000)     _racecar_shiftlight_DW
+0000fc82     3f2 (0000fc80)     _racecar_shiftlight_DW
 
-0000f040     3c1 (0000f040)     _racecar_shiftlight_B
+0000fcc0     3f3 (0000fcc0)     _racecar_shiftlight_B
 
 00047000    11c0 (00047000)     _Emif1Regs
 
@@ -975,9 +975,9 @@ address     data page           name
 
 0005fb00    17ec (0005fb00)     _Flash0EccRegs
 
-00083614    20d8 (00083600)     _PieVectTableInit
+00084514    2114 (00084500)     _PieVectTableInit
 
-000837d4    20df (000837c0)     _racecar_shiftlight_M
+000846d4    211b (000846c0)     _racecar_shiftlight_M
 
 
 GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name 
@@ -985,28 +985,28 @@ GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name
 page  address   name                                  
 ----  -------   ----                                  
 0     00080044  .text                                 
-0     000826b1  C$$EXIT                               
-0     00080a5d  _ADCA1_ISR                            
-0     00080cdd  _ADCA2_ISR                            
-0     00080ce7  _ADCA3_ISR                            
-0     00080cf1  _ADCA4_ISR                            
-0     00080cd3  _ADCA_EVT_ISR                         
-0     00080a67  _ADCB1_ISR                            
-0     00080d05  _ADCB2_ISR                            
-0     00080d0f  _ADCB3_ISR                            
-0     00080d19  _ADCB4_ISR                            
-0     00080cfb  _ADCB_EVT_ISR                         
-0     00080a71  _ADCC1_ISR                            
-0     00080e6d  _ADCC2_ISR                            
-0     00080e77  _ADCC3_ISR                            
-0     00080e81  _ADCC4_ISR                            
-0     00080e63  _ADCC_EVT_ISR                         
-0     00080a8f  _ADCD1_ISR                            
-0     00080e95  _ADCD2_ISR                            
-0     00080e9f  _ADCD3_ISR                            
-0     00080ea9  _ADCD4_ISR                            
-0     00080e8b  _ADCD_EVT_ISR                         
-0     00080ee5  _AUX_PLL_SLIP_ISR                     
+0     00082934  C$$EXIT                               
+0     00080ce0  _ADCA1_ISR                            
+0     00080f60  _ADCA2_ISR                            
+0     00080f6a  _ADCA3_ISR                            
+0     00080f74  _ADCA4_ISR                            
+0     00080f56  _ADCA_EVT_ISR                         
+0     00080cea  _ADCB1_ISR                            
+0     00080f88  _ADCB2_ISR                            
+0     00080f92  _ADCB3_ISR                            
+0     00080f9c  _ADCB4_ISR                            
+0     00080f7e  _ADCB_EVT_ISR                         
+0     00080cf4  _ADCC1_ISR                            
+0     000810f0  _ADCC2_ISR                            
+0     000810fa  _ADCC3_ISR                            
+0     00081104  _ADCC4_ISR                            
+0     000810e6  _ADCC_EVT_ISR                         
+0     00080d12  _ADCD1_ISR                            
+0     00081118  _ADCD2_ISR                            
+0     00081122  _ADCD3_ISR                            
+0     0008112c  _ADCD4_ISR                            
+0     0008110e  _ADCD_EVT_ISR                         
+0     00081168  _AUX_PLL_SLIP_ISR                     
 1     0005f4c0  _AccessProtectionRegs                 
 1     00007400  _AdcaRegs                             
 1     00000b00  _AdcaResultRegs                       
@@ -1017,41 +1017,41 @@ page  address   name
 1     00007580  _AdcdRegs                             
 1     00000b60  _AdcdResultRegs                       
 1     0005d180  _AnalogSubsysRegs                     
-0     00081828  _AuxAuxClkSel                         
-0     00081812  _AuxIntOsc2Sel                        
-0     0008181c  _AuxXtalOscSel                        
-0     00080cab  _CANA0_ISR                            
-0     00080cb5  _CANA1_ISR                            
-0     00080cbf  _CANB0_ISR                            
-0     00080cc9  _CANB1_ISR                            
-1     0000efcc  _CAN_DATATYPE_GROUND                  
-0     00081038  _CAN_clearInterruptStatus             
-0     0008137e  _CAN_clearMessage                     
-0     000813c2  _CAN_disableAllMessageObjects         
-0     000813a0  _CAN_disableMessageObject             
-0     00080faf  _CAN_initModule                       
-0     000812b4  _CAN_readMessage                      
-0     00081305  _CAN_readMessageWithID                
-0     0008111e  _CAN_sendMessage                      
-0     00081165  _CAN_sendMessage_16bit                
-0     000811ac  _CAN_sendMessage_32bit                
-0     000811f3  _CAN_sendMessage_updateDLC            
-0     00081280  _CAN_sendRemoteRequestMessage         
-0     00080fc2  _CAN_setBitRate                       
-0     00081006  _CAN_setBitTiming                     
-0     00081066  _CAN_setupMessageObject               
-0     00081338  _CAN_transferMessage                  
-0     00080d23  _CLA1_1_ISR                           
-0     00080d2d  _CLA1_2_ISR                           
-0     00080d37  _CLA1_3_ISR                           
-0     00080d41  _CLA1_4_ISR                           
-0     00080d4b  _CLA1_5_ISR                           
-0     00080d55  _CLA1_6_ISR                           
-0     00080d5f  _CLA1_7_ISR                           
-0     00080d69  _CLA1_8_ISR                           
-0     00080eef  _CLA_OVERFLOW_ISR                     
-0     00080ef9  _CLA_UNDERFLOW_ISR                    
-0     000821da  _CPU02toCPU01IPC0IntHandler           
+0     00081aab  _AuxAuxClkSel                         
+0     00081a95  _AuxIntOsc2Sel                        
+0     00081a9f  _AuxXtalOscSel                        
+0     00080f2e  _CANA0_ISR                            
+0     00080f38  _CANA1_ISR                            
+0     00080f42  _CANB0_ISR                            
+0     00080f4c  _CANB1_ISR                            
+1     0000fc4c  _CAN_DATATYPE_GROUND                  
+0     000812bb  _CAN_clearInterruptStatus             
+0     00081601  _CAN_clearMessage                     
+0     00081645  _CAN_disableAllMessageObjects         
+0     00081623  _CAN_disableMessageObject             
+0     00081232  _CAN_initModule                       
+0     00081537  _CAN_readMessage                      
+0     00081588  _CAN_readMessageWithID                
+0     000813a1  _CAN_sendMessage                      
+0     000813e8  _CAN_sendMessage_16bit                
+0     0008142f  _CAN_sendMessage_32bit                
+0     00081476  _CAN_sendMessage_updateDLC            
+0     00081503  _CAN_sendRemoteRequestMessage         
+0     00081245  _CAN_setBitRate                       
+0     00081289  _CAN_setBitTiming                     
+0     000812e9  _CAN_setupMessageObject               
+0     000815bb  _CAN_transferMessage                  
+0     00080fa6  _CLA1_1_ISR                           
+0     00080fb0  _CLA1_2_ISR                           
+0     00080fba  _CLA1_3_ISR                           
+0     00080fc4  _CLA1_4_ISR                           
+0     00080fce  _CLA1_5_ISR                           
+0     00080fd8  _CLA1_6_ISR                           
+0     00080fe2  _CLA1_7_ISR                           
+0     00080fec  _CLA1_8_ISR                           
+0     00081172  _CLA_OVERFLOW_ISR                     
+0     0008117c  _CLA_UNDERFLOW_ISR                    
+0     0008245d  _CPU02toCPU01IPC0IntHandler           
 1     00048000  _CanaRegs                             
 1     0004a000  _CanbRegs                             
 1     00001400  _Cla1Regs                             
@@ -1077,80 +1077,80 @@ page  address   name
 1     00005d20  _Cmpss6Regs                           
 1     00005d40  _Cmpss7Regs                           
 1     00005d60  _Cmpss8Regs                           
-0     00082476  _ConfigCpuTimer                       
-0     0008187c  _ConfigureTMXAnalogTrim               
+0     000826f9  _ConfigCpuTimer                       
+0     00081aff  _ConfigureTMXAnalogTrim               
 1     0005d300  _CpuSysRegs                           
-1     0000ee26  _CpuTimer0                            
+1     0000faa6  _CpuTimer0                            
 1     00000c00  _CpuTimer0Regs                        
-1     0000ee2e  _CpuTimer1                            
+1     0000faae  _CpuTimer1                            
 1     00000c08  _CpuTimer1Regs                        
-1     0000ee36  _CpuTimer2                            
+1     0000fab6  _CpuTimer2                            
 1     00000c10  _CpuTimer2Regs                        
-0     000817bd  _CsmUnlock                            
-0     000809b3  _DATALOG_ISR                          
-0     00080bf7  _DMA_CH1_ISR                          
-0     00080c01  _DMA_CH2_ISR                          
-0     00080c0b  _DMA_CH3_ISR                          
-0     00080c15  _DMA_CH4_ISR                          
-0     00080c1f  _DMA_CH5_ISR                          
-0     00080c29  _DMA_CH6_ISR                          
-0     0008207e  _DMA_configAddresses                  
-0     0008209a  _DMA_configBurst                      
-0     00082174  _DMA_configChannel                    
-0     000820e0  _DMA_configMode                       
-0     000820ac  _DMA_configTransfer                   
-0     000820c2  _DMA_configWrap                       
+0     00081a40  _CsmUnlock                            
+0     00080c36  _DATALOG_ISR                          
+0     00080e7a  _DMA_CH1_ISR                          
+0     00080e84  _DMA_CH2_ISR                          
+0     00080e8e  _DMA_CH3_ISR                          
+0     00080e98  _DMA_CH4_ISR                          
+0     00080ea2  _DMA_CH5_ISR                          
+0     00080eac  _DMA_CH6_ISR                          
+0     00082301  _DMA_configAddresses                  
+0     0008231d  _DMA_configBurst                      
+0     000823f7  _DMA_configChannel                    
+0     00082363  _DMA_configMode                       
+0     0008232f  _DMA_configTransfer                   
+0     00082345  _DMA_configWrap                       
 1     00005c00  _DacaRegs                             
 1     00005c10  _DacbRegs                             
 1     00005c20  _DaccRegs                             
 1     0005f070  _DcsmCommonRegs                       
 1     0005f000  _DcsmZ1Regs                           
 1     0005f040  _DcsmZ2Regs                           
-0     00081b6c  _DelayLoop                            
+0     00081def  _DelayLoop                            
 1     0005d000  _DevCfgRegs                           
-0     000814d2  _DisableDog                           
-0     00081493  _DisablePeripheralClocks              
+0     00081755  _DisableDog                           
+0     00081716  _DisablePeripheralClocks              
 1     00007980  _DmaClaSrcSelRegs                     
 1     00001000  _DmaRegs                              
-0     00080b4d  _ECAP1_ISR                            
-0     00080b57  _ECAP2_ISR                            
-0     00080b61  _ECAP3_ISR                            
-0     00080b6b  _ECAP4_ISR                            
-0     00080b75  _ECAP5_ISR                            
-0     00080b7f  _ECAP6_ISR                            
+0     00080dd0  _ECAP1_ISR                            
+0     00080dda  _ECAP2_ISR                            
+0     00080de4  _ECAP3_ISR                            
+0     00080dee  _ECAP4_ISR                            
+0     00080df8  _ECAP5_ISR                            
+0     00080e02  _ECAP6_ISR                            
 1     00005000  _ECap1Regs                            
 1     00005020  _ECap2Regs                            
 1     00005040  _ECap3Regs                            
 1     00005060  _ECap4Regs                            
 1     00005080  _ECap5Regs                            
 1     000050a0  _ECap6Regs                            
-0     00080eb3  _EMIF_ERROR_ISR                       
-0     00080f0d  _EMPTY_ISR                            
-0     000809c7  _EMU_ISR                              
-0     00080e09  _EPWM10_ISR                           
-0     00080de1  _EPWM10_TZ_ISR                        
-0     00080e13  _EPWM11_ISR                           
-0     00080deb  _EPWM11_TZ_ISR                        
-0     00080e1d  _EPWM12_ISR                           
-0     00080df5  _EPWM12_TZ_ISR                        
-0     00080afd  _EPWM1_ISR                            
-0     00080aad  _EPWM1_TZ_ISR                         
-0     00080b07  _EPWM2_ISR                            
-0     00080ab7  _EPWM2_TZ_ISR                         
-0     00080b11  _EPWM3_ISR                            
-0     00080ac1  _EPWM3_TZ_ISR                         
-0     00080b1b  _EPWM4_ISR                            
-0     00080acb  _EPWM4_TZ_ISR                         
-0     00080b25  _EPWM5_ISR                            
-0     00080ad5  _EPWM5_TZ_ISR                         
-0     00080b2f  _EPWM6_ISR                            
-0     00080adf  _EPWM6_TZ_ISR                         
-0     00080b39  _EPWM7_ISR                            
-0     00080ae9  _EPWM7_TZ_ISR                         
-0     00080b43  _EPWM8_ISR                            
-0     00080af3  _EPWM8_TZ_ISR                         
-0     00080dff  _EPWM9_ISR                            
-0     00080dd7  _EPWM9_TZ_ISR                         
+0     00081136  _EMIF_ERROR_ISR                       
+0     00081190  _EMPTY_ISR                            
+0     00080c4a  _EMU_ISR                              
+0     0008108c  _EPWM10_ISR                           
+0     00081064  _EPWM10_TZ_ISR                        
+0     00081096  _EPWM11_ISR                           
+0     0008106e  _EPWM11_TZ_ISR                        
+0     000810a0  _EPWM12_ISR                           
+0     00081078  _EPWM12_TZ_ISR                        
+0     00080d80  _EPWM1_ISR                            
+0     00080d30  _EPWM1_TZ_ISR                         
+0     00080d8a  _EPWM2_ISR                            
+0     00080d3a  _EPWM2_TZ_ISR                         
+0     00080d94  _EPWM3_ISR                            
+0     00080d44  _EPWM3_TZ_ISR                         
+0     00080d9e  _EPWM4_ISR                            
+0     00080d4e  _EPWM4_TZ_ISR                         
+0     00080da8  _EPWM5_ISR                            
+0     00080d58  _EPWM5_TZ_ISR                         
+0     00080db2  _EPWM6_ISR                            
+0     00080d62  _EPWM6_TZ_ISR                         
+0     00080dbc  _EPWM7_ISR                            
+0     00080d6c  _EPWM7_TZ_ISR                         
+0     00080dc6  _EPWM8_ISR                            
+0     00080d76  _EPWM8_TZ_ISR                         
+0     00081082  _EPWM9_ISR                            
+0     0008105a  _EPWM9_TZ_ISR                         
 1     00004900  _EPwm10Regs                           
 1     00004a00  _EPwm11Regs                           
 1     00004b00  _EPwm12Regs                           
@@ -1164,9 +1164,9 @@ page  address   name
 1     00004700  _EPwm8Regs                            
 1     00004800  _EPwm9Regs                            
 1     00007a00  _EPwmXbarRegs                         
-0     00080b89  _EQEP1_ISR                            
-0     00080b93  _EQEP2_ISR                            
-0     00080b9d  _EQEP3_ISR                            
+0     00080e0c  _EQEP1_ISR                            
+0     00080e16  _EQEP2_ISR                            
+0     00080e20  _EQEP3_ISR                            
 1     00005100  _EQep1Regs                            
 1     00005140  _EQep2Regs                            
 1     00005180  _EQep3Regs                            
@@ -1174,81 +1174,81 @@ page  address   name
 1     00047000  _Emif1Regs                            
 1     0005f4a0  _Emif2ConfigRegs                      
 1     00047800  _Emif2Regs                            
-0     000826f9  _EnableInterrupts                     
-1     0000efdc  _ErrorFlag                            
+0     0008297c  _EnableInterrupts                     
+1     0000fc5c  _ErrorFlag                            
 0     00008037  _F28x_usDelay                         
-0     00080ec7  _FLASH_CORRECTABLE_ERROR_ISR          
-0     00080d9b  _FPU_OVERFLOW_ISR                     
-0     00080da5  _FPU_UNDERFLOW_ISR                    
+0     0008114a  _FLASH_CORRECTABLE_ERROR_ISR          
+0     0008101e  _FPU_OVERFLOW_ISR                     
+0     00081028  _FPU_UNDERFLOW_ISR                    
 1     0005f800  _Flash0CtrlRegs                       
 1     0005fb00  _Flash0EccRegs                        
 0     00008029  _FlashOff                             
 1     00050024  _FlashPumpSemaphoreRegs               
-0     00082007  _GPIO_EnableUnbondedIOPullups         
-0     00081fe2  _GPIO_EnableUnbondedIOPullupsFor100Pin
-0     00081fc9  _GPIO_EnableUnbondedIOPullupsFor176Pin
-0     0008201d  _GPIO_ReadPin                         
-0     00081f6e  _GPIO_SetupLock                       
-0     00081e4e  _GPIO_SetupPinMux                     
-0     00081eda  _GPIO_SetupPinOptions                 
-0     00081f97  _GPIO_SetupXINT1Gpio                  
-0     00081fa1  _GPIO_SetupXINT2Gpio                  
-0     00081fab  _GPIO_SetupXINT3Gpio                  
-0     00081fb5  _GPIO_SetupXINT4Gpio                  
-0     00081fbf  _GPIO_SetupXINT5Gpio                  
-0     00082034  _GPIO_WritePin                        
-1     0000efee  _GPIO_oneTimeInit                     
+0     0008228a  _GPIO_EnableUnbondedIOPullups         
+0     00082265  _GPIO_EnableUnbondedIOPullupsFor100Pin
+0     0008224c  _GPIO_EnableUnbondedIOPullupsFor176Pin
+0     000822a0  _GPIO_ReadPin                         
+0     000821f1  _GPIO_SetupLock                       
+0     000820d1  _GPIO_SetupPinMux                     
+0     0008215d  _GPIO_SetupPinOptions                 
+0     0008221a  _GPIO_SetupXINT1Gpio                  
+0     00082224  _GPIO_SetupXINT2Gpio                  
+0     0008222e  _GPIO_SetupXINT3Gpio                  
+0     00082238  _GPIO_SetupXINT4Gpio                  
+0     00082242  _GPIO_SetupXINT5Gpio                  
+0     000822b7  _GPIO_WritePin                        
+1     0000fc6e  _GPIO_oneTimeInit                     
 1     00007c00  _GpioCtrlRegs                         
 1     00007f00  _GpioDataRegs                         
-0     00081846  _HALT                                 
-0     0008185f  _HIB                                  
-0     00080c3d  _I2CA_FIFO_ISR                        
-0     00080c33  _I2CA_ISR                             
-0     00080c51  _I2CB_FIFO_ISR                        
-0     00080c47  _I2CB_ISR                             
+0     00081ac9  _HALT                                 
+0     00081ae2  _HIB                                  
+0     00080ec0  _I2CA_FIFO_ISR                        
+0     00080eb6  _I2CA_ISR                             
+0     00080ed4  _I2CB_FIFO_ISR                        
+0     00080eca  _I2CB_ISR                             
 1     00007300  _I2caRegs                             
 1     00007340  _I2cbRegs                             
-0     00081832  _IDLE                                 
-0     000809db  _ILLEGAL_ISR                          
-0     00080daf  _IPC0_ISR                             
-0     00080db9  _IPC1_ISR                             
-0     00080dc3  _IPC2_ISR                             
-0     00080dcd  _IPC3_ISR                             
-0     0008192b  _IPCLiteLtoRClearBits                 
-0     00081955  _IPCLiteLtoRClearBits_Protected       
-0     000818b4  _IPCLiteLtoRDataRead                  
-0     0008197f  _IPCLiteLtoRDataWrite                 
-0     000819a4  _IPCLiteLtoRDataWrite_Protected       
-0     000819c9  _IPCLiteLtoRFunctionCall              
-0     00081899  _IPCLiteLtoRGetResult                 
-0     000818d7  _IPCLiteLtoRSetBits                   
-0     00081901  _IPCLiteLtoRSetBits_Protected         
-0     000819e5  _IPCLiteReqMemAccess                  
-0     00081a8f  _IPCLiteRtoLClearBits                 
-0     00081abf  _IPCLiteRtoLClearBits_Protected       
-0     00081a09  _IPCLiteRtoLDataRead                  
-0     00081af2  _IPCLiteRtoLDataWrite                 
-0     00081b1f  _IPCLiteRtoLDataWrite_Protected       
-0     00081b4f  _IPCLiteRtoLFunctionCall              
-0     00081a30  _IPCLiteRtoLSetBits                   
-0     00081a5e  _IPCLiteRtoLSetBits_Protected         
-0     000816ce  _InitAuxPll                           
-0     00082435  _InitCpuTimers                        
+0     00081ab5  _IDLE                                 
+0     00080c5e  _ILLEGAL_ISR                          
+0     00081032  _IPC0_ISR                             
+0     0008103c  _IPC1_ISR                             
+0     00081046  _IPC2_ISR                             
+0     00081050  _IPC3_ISR                             
+0     00081bae  _IPCLiteLtoRClearBits                 
+0     00081bd8  _IPCLiteLtoRClearBits_Protected       
+0     00081b37  _IPCLiteLtoRDataRead                  
+0     00081c02  _IPCLiteLtoRDataWrite                 
+0     00081c27  _IPCLiteLtoRDataWrite_Protected       
+0     00081c4c  _IPCLiteLtoRFunctionCall              
+0     00081b1c  _IPCLiteLtoRGetResult                 
+0     00081b5a  _IPCLiteLtoRSetBits                   
+0     00081b84  _IPCLiteLtoRSetBits_Protected         
+0     00081c68  _IPCLiteReqMemAccess                  
+0     00081d12  _IPCLiteRtoLClearBits                 
+0     00081d42  _IPCLiteRtoLClearBits_Protected       
+0     00081c8c  _IPCLiteRtoLDataRead                  
+0     00081d75  _IPCLiteRtoLDataWrite                 
+0     00081da2  _IPCLiteRtoLDataWrite_Protected       
+0     00081dd2  _IPCLiteRtoLFunctionCall              
+0     00081cb3  _IPCLiteRtoLSetBits                   
+0     00081ce1  _IPCLiteRtoLSetBits_Protected         
+0     00081951  _InitAuxPll                           
+0     000826b8  _InitCpuTimers                        
 0     00008000  _InitFlash                            
-0     00081e0e  _InitGpio                             
-0     0008140f  _InitPeripheralClocks                 
-0     000826da  _InitPieCtrl                          
-0     00082702  _InitPieVectTable                     
-0     000813ef  _InitSysCtrl                          
-0     000814e0  _InitSysPll                           
+0     00082091  _InitGpio                             
+0     00081692  _InitPeripheralClocks                 
+0     0008295d  _InitPieCtrl                          
+0     00082985  _InitPieVectTable                     
+0     00081672  _InitSysCtrl                          
+0     00081763  _InitSysPll                           
 1     00007900  _InputXbarRegs                        
 1     00050000  _IpcRegs                              
-1     0000efe8  _IsrOverrun                           
-0     00080bcf  _MCBSPA_RX_ISR                        
-0     00080bd9  _MCBSPA_TX_ISR                        
-0     00080be3  _MCBSPB_RX_ISR                        
-0     00080bed  _MCBSPB_TX_ISR                        
-1     0000efef  _MW_InterruptDisableLock              
+1     0000fc68  _IsrOverrun                           
+0     00080e52  _MCBSPA_RX_ISR                        
+0     00080e5c  _MCBSPA_TX_ISR                        
+0     00080e66  _MCBSPB_RX_ISR                        
+0     00080e70  _MCBSPB_TX_ISR                        
+1     0000fc6f  _MW_InterruptDisableLock              
 0     00080043  _MW_RamfuncsLoadEnd                   
 abs   0000003f  _MW_RamfuncsLoadSize                  
 0     00080004  _MW_RamfuncsLoadStart                 
@@ -1259,159 +1259,159 @@ abs   0000003f  _MW_RamfuncsRunSize
 1     00006040  _McbspbRegs                           
 1     0005f400  _MemCfgRegs                           
 1     0005f500  _MemoryErrorRegs                      
-0     000809d1  _NMI_ISR                              
-0     00080f1a  _NOTUSED_ISR                          
+0     00080c54  _NMI_ISR                              
+0     0008119d  _NOTUSED_ISR                          
 1     00007060  _NmiIntruptRegs                       
 1     00007a80  _OutputXbarRegs                       
-0     00080f03  _PIE_RESERVED_ISR                     
+0     00081186  _PIE_RESERVED_ISR                     
 1     00000ce0  _PieCtrlRegs                          
 1     00000d00  _PieVectTable                         
-0     00083614  _PieVectTableInit                     
-0     00080ed1  _RAM_ACCESS_VIOLATION_ISR             
-0     00080ebd  _RAM_CORRECTABLE_ERROR_ISR            
-0     000809bd  _RTOS_ISR                             
+0     00084514  _PieVectTableInit                     
+0     00081154  _RAM_ACCESS_VIOLATION_ISR             
+0     00081140  _RAM_CORRECTABLE_ERROR_ISR            
+0     00080c40  _RTOS_ISR                             
 0     00008000  _RamfuncsLoadEnd                      
 abs   00000000  _RamfuncsLoadSize                     
 0     00008000  _RamfuncsLoadStart                    
 0     00008000  _RamfuncsRunEnd                       
 abs   00000000  _RamfuncsRunSize                      
 0     00008000  _RamfuncsRunStart                     
-0     000814ba  _ReleaseFlashPump                     
+0     0008173d  _ReleaseFlashPump                     
 1     0005e608  _RomPrefetchRegs                      
 1     0005f540  _RomWaitStateRegs                     
-0     00080c83  _SCIA_RX_ISR                          
-0     00080c8d  _SCIA_TX_ISR                          
-0     00080c97  _SCIB_RX_ISR                          
-0     00080ca1  _SCIB_TX_ISR                          
-0     00080c5b  _SCIC_RX_ISR                          
-0     00080c65  _SCIC_TX_ISR                          
-0     00080c6f  _SCID_RX_ISR                          
-0     00080c79  _SCID_TX_ISR                          
-0     00080e27  _SD1_ISR                              
-0     00080e31  _SD2_ISR                              
-0     00080ba7  _SPIA_RX_ISR                          
-0     00080bb1  _SPIA_TX_ISR                          
-0     00080bbb  _SPIB_RX_ISR                          
-0     00080bc5  _SPIB_TX_ISR                          
-0     00080e3b  _SPIC_RX_ISR                          
-0     00080e45  _SPIC_TX_ISR                          
-0     0008183b  _STANDBY                              
-0     00080edb  _SYS_PLL_SLIP_ISR                     
+0     00080f06  _SCIA_RX_ISR                          
+0     00080f10  _SCIA_TX_ISR                          
+0     00080f1a  _SCIB_RX_ISR                          
+0     00080f24  _SCIB_TX_ISR                          
+0     00080ede  _SCIC_RX_ISR                          
+0     00080ee8  _SCIC_TX_ISR                          
+0     00080ef2  _SCID_RX_ISR                          
+0     00080efc  _SCID_TX_ISR                          
+0     000810aa  _SD1_ISR                              
+0     000810b4  _SD2_ISR                              
+0     00080e2a  _SPIA_RX_ISR                          
+0     00080e34  _SPIA_TX_ISR                          
+0     00080e3e  _SPIB_RX_ISR                          
+0     00080e48  _SPIB_TX_ISR                          
+0     000810be  _SPIC_RX_ISR                          
+0     000810c8  _SPIC_TX_ISR                          
+0     00081abe  _STANDBY                              
+0     0008115e  _SYS_PLL_SLIP_ISR                     
 1     00007200  _SciaRegs                             
 1     00007210  _ScibRegs                             
 1     00007220  _ScicRegs                             
 1     00007230  _ScidRegs                             
 1     00005e00  _Sdfm1Regs                            
 1     00005e80  _Sdfm2Regs                            
-0     000814ab  _SeizeFlashPump                       
-0     000814c4  _ServiceDog                           
+0     0008172e  _SeizeFlashPump                       
+0     00081747  _ServiceDog                           
 1     00006100  _SpiaRegs                             
 1     00006110  _SpibRegs                             
 1     00006120  _SpicRegs                             
-0     0008254b  _StartDMA                             
+0     000827ce  _StartDMA                             
 1     00007940  _SyncSocRegs                          
 0     0000803b  _SysCtl_delay                         
-0     000817de  _SysIntOsc1Sel                        
-0     000817ee  _SysIntOsc2Sel                        
-0     00081802  _SysXtalOscSel                        
-0     00080a99  _TIMER0_ISR                           
-0     0008099f  _TIMER1_ISR                           
-0     000809a9  _TIMER2_ISR                           
-0     0008263c  _TINT0_isr                            
-0     00080e4f  _UPPA_ISR                             
-0     00080e59  _USBA_ISR                             
-0     00080a3f  _USER10_ISR                           
-0     00080a49  _USER11_ISR                           
-0     00080a53  _USER12_ISR                           
-0     000809e5  _USER1_ISR                            
-0     000809ef  _USER2_ISR                            
-0     000809f9  _USER3_ISR                            
-0     00080a03  _USER4_ISR                            
-0     00080a0d  _USER5_ISR                            
-0     00080a17  _USER6_ISR                            
-0     00080a21  _USER7_ISR                            
-0     00080a2b  _USER8_ISR                            
-0     00080a35  _USER9_ISR                            
+0     00081a61  _SysIntOsc1Sel                        
+0     00081a71  _SysIntOsc2Sel                        
+0     00081a85  _SysXtalOscSel                        
+0     00080d1c  _TIMER0_ISR                           
+0     00080c22  _TIMER1_ISR                           
+0     00080c2c  _TIMER2_ISR                           
+0     000828bf  _TINT0_isr                            
+0     000810d2  _UPPA_ISR                             
+0     000810dc  _USBA_ISR                             
+0     00080cc2  _USER10_ISR                           
+0     00080ccc  _USER11_ISR                           
+0     00080cd6  _USER12_ISR                           
+0     00080c68  _USER1_ISR                            
+0     00080c72  _USER2_ISR                            
+0     00080c7c  _USER3_ISR                            
+0     00080c86  _USER4_ISR                            
+0     00080c90  _USER5_ISR                            
+0     00080c9a  _USER6_ISR                            
+0     00080ca4  _USER7_ISR                            
+0     00080cae  _USER8_ISR                            
+0     00080cb8  _USER9_ISR                            
 1     00006200  _UppRegs                              
-0     00080d91  _VCU_ISR                              
-0     00080aa3  _WAKE_ISR                             
+0     00081014  _VCU_ISR                              
+0     00080d26  _WAKE_ISR                             
 1     00007000  _WdRegs                               
-0     00080a7b  _XINT1_ISR                            
-0     00080a85  _XINT2_ISR                            
-0     00080d73  _XINT3_ISR                            
-0     00080d7d  _XINT4_ISR                            
-0     00080d87  _XINT5_ISR                            
+0     00080cfe  _XINT1_ISR                            
+0     00080d08  _XINT2_ISR                            
+0     00080ff6  _XINT3_ISR                            
+0     00081000  _XINT4_ISR                            
+0     0008100a  _XINT5_ISR                            
 1     00007920  _XbarRegs                             
 1     00007070  _XintRegs                             
 1     00000522  __STACK_END                           
 abs   00000400  __STACK_SIZE                          
-1     0000efe4  ___TI_cleanup_ptr                     
-1     0000efe6  ___TI_dtors_ptr                       
-1     0000efe2  ___TI_enable_exit_profile_output      
+1     0000fc64  ___TI_cleanup_ptr                     
+1     0000fc66  ___TI_dtors_ptr                       
+1     0000fc62  ___TI_enable_exit_profile_output      
 abs   ffffffff  ___TI_pprof_out_hndl                  
 abs   ffffffff  ___TI_prof_data_size                  
 abs   ffffffff  ___TI_prof_data_start                 
 abs   ffffffff  ___binit__                            
 abs   ffffffff  ___c_args__                           
-0     000827b4  ___cinit__                            
-0     000827b1  ___etext__                            
+0     00082a34  ___cinit__                            
+0     00082a34  ___etext__                            
 abs   ffffffff  ___pinit__                            
 0     00080044  ___text__                             
-0     0008277d  __args_main                           
-1     0000ee3e  __lock                                
-0     00082797  __nop                                 
-0     00082793  __register_lock                       
-0     0008278f  __register_unlock                     
+0     00082a00  __args_main                           
+1     0000fabe  __lock                                
+0     00082a1a  __nop                                 
+0     00082a16  __register_lock                       
+0     00082a12  __register_unlock                     
 1     00000122  __stack                               
-0     000827b0  __system_post_cinit                   
-0     000827ae  __system_pre_init                     
-1     0000efec  __unlock                              
-0     000826b1  _abort                                
-0     00081b73  _c2000_flash_init                     
-0     000825e6  _c_int00                              
-0     000826a3  _config_ePWMSyncSource                
-0     00082680  _config_ePWM_GPIO                     
-0     00082693  _config_ePWM_TBSync                   
-0     000824b1  _configureTimer0                      
-0     00082728  _copy_in                              
-0     000824fd  _disableTimer0Interrupt               
-1     0000ee40  _duty_cycle_table                     
-0     000824f3  _enableTimer0Interrupt                
-0     000826b3  _exit                                 
-0     00082775  _globalInterruptDisable               
-0     00082769  _globalInterruptEnable                
-0     00082550  _initDMA_ch1                          
-0     00081b8c  _initSetGPIOIPC                       
-0     000822df  _init_board                           
-0     000823c4  _init_eCAN_B                          
-0     00082599  _main                                 
-0     0008274c  _memcpy                               
-0     000827a0  _memcpy_fast                          
-0     000827a7  _memset                               
-1     0000efe0  _mwInitEnd                            
-1     0000efde  _mwInitStart                          
-1     0000f040  _racecar_shiftlight_B                 
-1     0000f002  _racecar_shiftlight_DW                
-0     000837d4  _racecar_shiftlight_M                 
+0     00082a33  __system_post_cinit                   
+0     00082a31  __system_pre_init                     
+1     0000fc6c  __unlock                              
+0     00082934  _abort                                
+0     00081df6  _c2000_flash_init                     
+0     00082869  _c_int00                              
+0     00082926  _config_ePWMSyncSource                
+0     00082903  _config_ePWM_GPIO                     
+0     00082916  _config_ePWM_TBSync                   
+0     00082734  _configureTimer0                      
+0     000829ab  _copy_in                              
+0     00082780  _disableTimer0Interrupt               
+1     0000fac0  _duty_cycle_table                     
+0     00082776  _enableTimer0Interrupt                
+0     00082936  _exit                                 
+0     000829f8  _globalInterruptDisable               
+0     000829ec  _globalInterruptEnable                
+0     000827d3  _initDMA_ch1                          
+0     00081e0f  _initSetGPIOIPC                       
+0     00082562  _init_board                           
+0     00082647  _init_eCAN_B                          
+0     0008281c  _main                                 
+0     000829cf  _memcpy                               
+0     00082a23  _memcpy_fast                          
+0     00082a2a  _memset                               
+1     0000fc60  _mwInitEnd                            
+1     0000fc5e  _mwInitStart                          
+1     0000fcc0  _racecar_shiftlight_B                 
+1     0000fc82  _racecar_shiftlight_DW                
+0     000846d4  _racecar_shiftlight_M                 
 1     0000e000  _racecar_shiftlight_P                 
-0     000807e7  _racecar_shiftlight_initialize        
+0     00080a24  _racecar_shiftlight_initialize        
 0     0008004c  _racecar_shiftlight_step              
-0     0008099e  _racecar_shiftlight_terminate         
-0     00082515  _restoreTimer0Interrupt               
-0     00082585  _rt_OneStep                           
-1     0000efeb  _runModel                             
-0     00081d9c  _setCLBXBARForCPU2                    
-0     00081d44  _setEpwmXBARForCPU2                   
-0     00081c1b  _setGPIOForCPU2                       
-0     00081c6e  _setInXBARForCPU2                     
-0     00081cd7  _setOutXBARForCPU2                    
-0     00081def  _setSyncSocRegsForCPU2                
-1     0000efea  _stopRequested                        
-0     000824ee  _stopTimer0                           
+0     00080c21  _racecar_shiftlight_terminate         
+0     00082798  _restoreTimer0Interrupt               
+0     00082808  _rt_OneStep                           
+1     0000fc6b  _runModel                             
+0     0008201f  _setCLBXBARForCPU2                    
+0     00081fc7  _setEpwmXBARForCPU2                   
+0     00081e9e  _setGPIOForCPU2                       
+0     00081ef1  _setInXBARForCPU2                     
+0     00081f5a  _setOutXBARForCPU2                    
+0     00082072  _setSyncSocRegsForCPU2                
+1     0000fc6a  _stopRequested                        
+0     00082771  _stopTimer0                           
 abs   ffffffff  binit                                 
-0     000827b4  cinit                                 
+0     00082a34  cinit                                 
 0     00080000  code_start                            
-0     000827b1  etext                                 
+0     00082a34  etext                                 
 abs   ffffffff  pinit                                 
 
 
@@ -1435,276 +1435,276 @@ page  address   name
 0     00080044  .text                                 
 0     00080044  ___text__                             
 0     0008004c  _racecar_shiftlight_step              
-0     000807e7  _racecar_shiftlight_initialize        
-0     0008099e  _racecar_shiftlight_terminate         
-0     0008099f  _TIMER1_ISR                           
-0     000809a9  _TIMER2_ISR                           
-0     000809b3  _DATALOG_ISR                          
-0     000809bd  _RTOS_ISR                             
-0     000809c7  _EMU_ISR                              
-0     000809d1  _NMI_ISR                              
-0     000809db  _ILLEGAL_ISR                          
-0     000809e5  _USER1_ISR                            
-0     000809ef  _USER2_ISR                            
-0     000809f9  _USER3_ISR                            
-0     00080a03  _USER4_ISR                            
-0     00080a0d  _USER5_ISR                            
-0     00080a17  _USER6_ISR                            
-0     00080a21  _USER7_ISR                            
-0     00080a2b  _USER8_ISR                            
-0     00080a35  _USER9_ISR                            
-0     00080a3f  _USER10_ISR                           
-0     00080a49  _USER11_ISR                           
-0     00080a53  _USER12_ISR                           
-0     00080a5d  _ADCA1_ISR                            
-0     00080a67  _ADCB1_ISR                            
-0     00080a71  _ADCC1_ISR                            
-0     00080a7b  _XINT1_ISR                            
-0     00080a85  _XINT2_ISR                            
-0     00080a8f  _ADCD1_ISR                            
-0     00080a99  _TIMER0_ISR                           
-0     00080aa3  _WAKE_ISR                             
-0     00080aad  _EPWM1_TZ_ISR                         
-0     00080ab7  _EPWM2_TZ_ISR                         
-0     00080ac1  _EPWM3_TZ_ISR                         
-0     00080acb  _EPWM4_TZ_ISR                         
-0     00080ad5  _EPWM5_TZ_ISR                         
-0     00080adf  _EPWM6_TZ_ISR                         
-0     00080ae9  _EPWM7_TZ_ISR                         
-0     00080af3  _EPWM8_TZ_ISR                         
-0     00080afd  _EPWM1_ISR                            
-0     00080b07  _EPWM2_ISR                            
-0     00080b11  _EPWM3_ISR                            
-0     00080b1b  _EPWM4_ISR                            
-0     00080b25  _EPWM5_ISR                            
-0     00080b2f  _EPWM6_ISR                            
-0     00080b39  _EPWM7_ISR                            
-0     00080b43  _EPWM8_ISR                            
-0     00080b4d  _ECAP1_ISR                            
-0     00080b57  _ECAP2_ISR                            
-0     00080b61  _ECAP3_ISR                            
-0     00080b6b  _ECAP4_ISR                            
-0     00080b75  _ECAP5_ISR                            
-0     00080b7f  _ECAP6_ISR                            
-0     00080b89  _EQEP1_ISR                            
-0     00080b93  _EQEP2_ISR                            
-0     00080b9d  _EQEP3_ISR                            
-0     00080ba7  _SPIA_RX_ISR                          
-0     00080bb1  _SPIA_TX_ISR                          
-0     00080bbb  _SPIB_RX_ISR                          
-0     00080bc5  _SPIB_TX_ISR                          
-0     00080bcf  _MCBSPA_RX_ISR                        
-0     00080bd9  _MCBSPA_TX_ISR                        
-0     00080be3  _MCBSPB_RX_ISR                        
-0     00080bed  _MCBSPB_TX_ISR                        
-0     00080bf7  _DMA_CH1_ISR                          
-0     00080c01  _DMA_CH2_ISR                          
-0     00080c0b  _DMA_CH3_ISR                          
-0     00080c15  _DMA_CH4_ISR                          
-0     00080c1f  _DMA_CH5_ISR                          
-0     00080c29  _DMA_CH6_ISR                          
-0     00080c33  _I2CA_ISR                             
-0     00080c3d  _I2CA_FIFO_ISR                        
-0     00080c47  _I2CB_ISR                             
-0     00080c51  _I2CB_FIFO_ISR                        
-0     00080c5b  _SCIC_RX_ISR                          
-0     00080c65  _SCIC_TX_ISR                          
-0     00080c6f  _SCID_RX_ISR                          
-0     00080c79  _SCID_TX_ISR                          
-0     00080c83  _SCIA_RX_ISR                          
-0     00080c8d  _SCIA_TX_ISR                          
-0     00080c97  _SCIB_RX_ISR                          
-0     00080ca1  _SCIB_TX_ISR                          
-0     00080cab  _CANA0_ISR                            
-0     00080cb5  _CANA1_ISR                            
-0     00080cbf  _CANB0_ISR                            
-0     00080cc9  _CANB1_ISR                            
-0     00080cd3  _ADCA_EVT_ISR                         
-0     00080cdd  _ADCA2_ISR                            
-0     00080ce7  _ADCA3_ISR                            
-0     00080cf1  _ADCA4_ISR                            
-0     00080cfb  _ADCB_EVT_ISR                         
-0     00080d05  _ADCB2_ISR                            
-0     00080d0f  _ADCB3_ISR                            
-0     00080d19  _ADCB4_ISR                            
-0     00080d23  _CLA1_1_ISR                           
-0     00080d2d  _CLA1_2_ISR                           
-0     00080d37  _CLA1_3_ISR                           
-0     00080d41  _CLA1_4_ISR                           
-0     00080d4b  _CLA1_5_ISR                           
-0     00080d55  _CLA1_6_ISR                           
-0     00080d5f  _CLA1_7_ISR                           
-0     00080d69  _CLA1_8_ISR                           
-0     00080d73  _XINT3_ISR                            
-0     00080d7d  _XINT4_ISR                            
-0     00080d87  _XINT5_ISR                            
-0     00080d91  _VCU_ISR                              
-0     00080d9b  _FPU_OVERFLOW_ISR                     
-0     00080da5  _FPU_UNDERFLOW_ISR                    
-0     00080daf  _IPC0_ISR                             
-0     00080db9  _IPC1_ISR                             
-0     00080dc3  _IPC2_ISR                             
-0     00080dcd  _IPC3_ISR                             
-0     00080dd7  _EPWM9_TZ_ISR                         
-0     00080de1  _EPWM10_TZ_ISR                        
-0     00080deb  _EPWM11_TZ_ISR                        
-0     00080df5  _EPWM12_TZ_ISR                        
-0     00080dff  _EPWM9_ISR                            
-0     00080e09  _EPWM10_ISR                           
-0     00080e13  _EPWM11_ISR                           
-0     00080e1d  _EPWM12_ISR                           
-0     00080e27  _SD1_ISR                              
-0     00080e31  _SD2_ISR                              
-0     00080e3b  _SPIC_RX_ISR                          
-0     00080e45  _SPIC_TX_ISR                          
-0     00080e4f  _UPPA_ISR                             
-0     00080e59  _USBA_ISR                             
-0     00080e63  _ADCC_EVT_ISR                         
-0     00080e6d  _ADCC2_ISR                            
-0     00080e77  _ADCC3_ISR                            
-0     00080e81  _ADCC4_ISR                            
-0     00080e8b  _ADCD_EVT_ISR                         
-0     00080e95  _ADCD2_ISR                            
-0     00080e9f  _ADCD3_ISR                            
-0     00080ea9  _ADCD4_ISR                            
-0     00080eb3  _EMIF_ERROR_ISR                       
-0     00080ebd  _RAM_CORRECTABLE_ERROR_ISR            
-0     00080ec7  _FLASH_CORRECTABLE_ERROR_ISR          
-0     00080ed1  _RAM_ACCESS_VIOLATION_ISR             
-0     00080edb  _SYS_PLL_SLIP_ISR                     
-0     00080ee5  _AUX_PLL_SLIP_ISR                     
-0     00080eef  _CLA_OVERFLOW_ISR                     
-0     00080ef9  _CLA_UNDERFLOW_ISR                    
-0     00080f03  _PIE_RESERVED_ISR                     
-0     00080f0d  _EMPTY_ISR                            
-0     00080f1a  _NOTUSED_ISR                          
-0     00080faf  _CAN_initModule                       
-0     00080fc2  _CAN_setBitRate                       
-0     00081006  _CAN_setBitTiming                     
-0     00081038  _CAN_clearInterruptStatus             
-0     00081066  _CAN_setupMessageObject               
-0     0008111e  _CAN_sendMessage                      
-0     00081165  _CAN_sendMessage_16bit                
-0     000811ac  _CAN_sendMessage_32bit                
-0     000811f3  _CAN_sendMessage_updateDLC            
-0     00081280  _CAN_sendRemoteRequestMessage         
-0     000812b4  _CAN_readMessage                      
-0     00081305  _CAN_readMessageWithID                
-0     00081338  _CAN_transferMessage                  
-0     0008137e  _CAN_clearMessage                     
-0     000813a0  _CAN_disableMessageObject             
-0     000813c2  _CAN_disableAllMessageObjects         
-0     000813ef  _InitSysCtrl                          
-0     0008140f  _InitPeripheralClocks                 
-0     00081493  _DisablePeripheralClocks              
-0     000814ab  _SeizeFlashPump                       
-0     000814ba  _ReleaseFlashPump                     
-0     000814c4  _ServiceDog                           
-0     000814d2  _DisableDog                           
-0     000814e0  _InitSysPll                           
-0     000816ce  _InitAuxPll                           
-0     000817bd  _CsmUnlock                            
-0     000817de  _SysIntOsc1Sel                        
-0     000817ee  _SysIntOsc2Sel                        
-0     00081802  _SysXtalOscSel                        
-0     00081812  _AuxIntOsc2Sel                        
-0     0008181c  _AuxXtalOscSel                        
-0     00081828  _AuxAuxClkSel                         
-0     00081832  _IDLE                                 
-0     0008183b  _STANDBY                              
-0     00081846  _HALT                                 
-0     0008185f  _HIB                                  
-0     0008187c  _ConfigureTMXAnalogTrim               
-0     00081899  _IPCLiteLtoRGetResult                 
-0     000818b4  _IPCLiteLtoRDataRead                  
-0     000818d7  _IPCLiteLtoRSetBits                   
-0     00081901  _IPCLiteLtoRSetBits_Protected         
-0     0008192b  _IPCLiteLtoRClearBits                 
-0     00081955  _IPCLiteLtoRClearBits_Protected       
-0     0008197f  _IPCLiteLtoRDataWrite                 
-0     000819a4  _IPCLiteLtoRDataWrite_Protected       
-0     000819c9  _IPCLiteLtoRFunctionCall              
-0     000819e5  _IPCLiteReqMemAccess                  
-0     00081a09  _IPCLiteRtoLDataRead                  
-0     00081a30  _IPCLiteRtoLSetBits                   
-0     00081a5e  _IPCLiteRtoLSetBits_Protected         
-0     00081a8f  _IPCLiteRtoLClearBits                 
-0     00081abf  _IPCLiteRtoLClearBits_Protected       
-0     00081af2  _IPCLiteRtoLDataWrite                 
-0     00081b1f  _IPCLiteRtoLDataWrite_Protected       
-0     00081b4f  _IPCLiteRtoLFunctionCall              
-0     00081b6c  _DelayLoop                            
-0     00081b73  _c2000_flash_init                     
-0     00081b8c  _initSetGPIOIPC                       
-0     00081c1b  _setGPIOForCPU2                       
-0     00081c6e  _setInXBARForCPU2                     
-0     00081cd7  _setOutXBARForCPU2                    
-0     00081d44  _setEpwmXBARForCPU2                   
-0     00081d9c  _setCLBXBARForCPU2                    
-0     00081def  _setSyncSocRegsForCPU2                
-0     00081e0e  _InitGpio                             
-0     00081e4e  _GPIO_SetupPinMux                     
-0     00081eda  _GPIO_SetupPinOptions                 
-0     00081f6e  _GPIO_SetupLock                       
-0     00081f97  _GPIO_SetupXINT1Gpio                  
-0     00081fa1  _GPIO_SetupXINT2Gpio                  
-0     00081fab  _GPIO_SetupXINT3Gpio                  
-0     00081fb5  _GPIO_SetupXINT4Gpio                  
-0     00081fbf  _GPIO_SetupXINT5Gpio                  
-0     00081fc9  _GPIO_EnableUnbondedIOPullupsFor176Pin
-0     00081fe2  _GPIO_EnableUnbondedIOPullupsFor100Pin
-0     00082007  _GPIO_EnableUnbondedIOPullups         
-0     0008201d  _GPIO_ReadPin                         
-0     00082034  _GPIO_WritePin                        
-0     0008207e  _DMA_configAddresses                  
-0     0008209a  _DMA_configBurst                      
-0     000820ac  _DMA_configTransfer                   
-0     000820c2  _DMA_configWrap                       
-0     000820e0  _DMA_configMode                       
-0     00082174  _DMA_configChannel                    
-0     000821da  _CPU02toCPU01IPC0IntHandler           
-0     000822df  _init_board                           
-0     000823c4  _init_eCAN_B                          
-0     00082435  _InitCpuTimers                        
-0     00082476  _ConfigCpuTimer                       
-0     000824b1  _configureTimer0                      
-0     000824ee  _stopTimer0                           
-0     000824f3  _enableTimer0Interrupt                
-0     000824fd  _disableTimer0Interrupt               
-0     00082515  _restoreTimer0Interrupt               
-0     0008254b  _StartDMA                             
-0     00082550  _initDMA_ch1                          
-0     00082585  _rt_OneStep                           
-0     00082599  _main                                 
-0     000825e6  _c_int00                              
-0     0008263c  _TINT0_isr                            
-0     00082680  _config_ePWM_GPIO                     
-0     00082693  _config_ePWM_TBSync                   
-0     000826a3  _config_ePWMSyncSource                
-0     000826b1  C$$EXIT                               
-0     000826b1  _abort                                
-0     000826b3  _exit                                 
-0     000826da  _InitPieCtrl                          
-0     000826f9  _EnableInterrupts                     
-0     00082702  _InitPieVectTable                     
-0     00082728  _copy_in                              
-0     0008274c  _memcpy                               
-0     00082769  _globalInterruptEnable                
-0     00082775  _globalInterruptDisable               
-0     0008277d  __args_main                           
-0     0008278f  __register_unlock                     
-0     00082793  __register_lock                       
-0     00082797  __nop                                 
-0     000827a0  _memcpy_fast                          
-0     000827a7  _memset                               
-0     000827ae  __system_pre_init                     
-0     000827b0  __system_post_cinit                   
-0     000827b1  ___etext__                            
-0     000827b1  etext                                 
-0     000827b4  ___cinit__                            
-0     000827b4  cinit                                 
-0     00083614  _PieVectTableInit                     
-0     000837d4  _racecar_shiftlight_M                 
+0     00080a24  _racecar_shiftlight_initialize        
+0     00080c21  _racecar_shiftlight_terminate         
+0     00080c22  _TIMER1_ISR                           
+0     00080c2c  _TIMER2_ISR                           
+0     00080c36  _DATALOG_ISR                          
+0     00080c40  _RTOS_ISR                             
+0     00080c4a  _EMU_ISR                              
+0     00080c54  _NMI_ISR                              
+0     00080c5e  _ILLEGAL_ISR                          
+0     00080c68  _USER1_ISR                            
+0     00080c72  _USER2_ISR                            
+0     00080c7c  _USER3_ISR                            
+0     00080c86  _USER4_ISR                            
+0     00080c90  _USER5_ISR                            
+0     00080c9a  _USER6_ISR                            
+0     00080ca4  _USER7_ISR                            
+0     00080cae  _USER8_ISR                            
+0     00080cb8  _USER9_ISR                            
+0     00080cc2  _USER10_ISR                           
+0     00080ccc  _USER11_ISR                           
+0     00080cd6  _USER12_ISR                           
+0     00080ce0  _ADCA1_ISR                            
+0     00080cea  _ADCB1_ISR                            
+0     00080cf4  _ADCC1_ISR                            
+0     00080cfe  _XINT1_ISR                            
+0     00080d08  _XINT2_ISR                            
+0     00080d12  _ADCD1_ISR                            
+0     00080d1c  _TIMER0_ISR                           
+0     00080d26  _WAKE_ISR                             
+0     00080d30  _EPWM1_TZ_ISR                         
+0     00080d3a  _EPWM2_TZ_ISR                         
+0     00080d44  _EPWM3_TZ_ISR                         
+0     00080d4e  _EPWM4_TZ_ISR                         
+0     00080d58  _EPWM5_TZ_ISR                         
+0     00080d62  _EPWM6_TZ_ISR                         
+0     00080d6c  _EPWM7_TZ_ISR                         
+0     00080d76  _EPWM8_TZ_ISR                         
+0     00080d80  _EPWM1_ISR                            
+0     00080d8a  _EPWM2_ISR                            
+0     00080d94  _EPWM3_ISR                            
+0     00080d9e  _EPWM4_ISR                            
+0     00080da8  _EPWM5_ISR                            
+0     00080db2  _EPWM6_ISR                            
+0     00080dbc  _EPWM7_ISR                            
+0     00080dc6  _EPWM8_ISR                            
+0     00080dd0  _ECAP1_ISR                            
+0     00080dda  _ECAP2_ISR                            
+0     00080de4  _ECAP3_ISR                            
+0     00080dee  _ECAP4_ISR                            
+0     00080df8  _ECAP5_ISR                            
+0     00080e02  _ECAP6_ISR                            
+0     00080e0c  _EQEP1_ISR                            
+0     00080e16  _EQEP2_ISR                            
+0     00080e20  _EQEP3_ISR                            
+0     00080e2a  _SPIA_RX_ISR                          
+0     00080e34  _SPIA_TX_ISR                          
+0     00080e3e  _SPIB_RX_ISR                          
+0     00080e48  _SPIB_TX_ISR                          
+0     00080e52  _MCBSPA_RX_ISR                        
+0     00080e5c  _MCBSPA_TX_ISR                        
+0     00080e66  _MCBSPB_RX_ISR                        
+0     00080e70  _MCBSPB_TX_ISR                        
+0     00080e7a  _DMA_CH1_ISR                          
+0     00080e84  _DMA_CH2_ISR                          
+0     00080e8e  _DMA_CH3_ISR                          
+0     00080e98  _DMA_CH4_ISR                          
+0     00080ea2  _DMA_CH5_ISR                          
+0     00080eac  _DMA_CH6_ISR                          
+0     00080eb6  _I2CA_ISR                             
+0     00080ec0  _I2CA_FIFO_ISR                        
+0     00080eca  _I2CB_ISR                             
+0     00080ed4  _I2CB_FIFO_ISR                        
+0     00080ede  _SCIC_RX_ISR                          
+0     00080ee8  _SCIC_TX_ISR                          
+0     00080ef2  _SCID_RX_ISR                          
+0     00080efc  _SCID_TX_ISR                          
+0     00080f06  _SCIA_RX_ISR                          
+0     00080f10  _SCIA_TX_ISR                          
+0     00080f1a  _SCIB_RX_ISR                          
+0     00080f24  _SCIB_TX_ISR                          
+0     00080f2e  _CANA0_ISR                            
+0     00080f38  _CANA1_ISR                            
+0     00080f42  _CANB0_ISR                            
+0     00080f4c  _CANB1_ISR                            
+0     00080f56  _ADCA_EVT_ISR                         
+0     00080f60  _ADCA2_ISR                            
+0     00080f6a  _ADCA3_ISR                            
+0     00080f74  _ADCA4_ISR                            
+0     00080f7e  _ADCB_EVT_ISR                         
+0     00080f88  _ADCB2_ISR                            
+0     00080f92  _ADCB3_ISR                            
+0     00080f9c  _ADCB4_ISR                            
+0     00080fa6  _CLA1_1_ISR                           
+0     00080fb0  _CLA1_2_ISR                           
+0     00080fba  _CLA1_3_ISR                           
+0     00080fc4  _CLA1_4_ISR                           
+0     00080fce  _CLA1_5_ISR                           
+0     00080fd8  _CLA1_6_ISR                           
+0     00080fe2  _CLA1_7_ISR                           
+0     00080fec  _CLA1_8_ISR                           
+0     00080ff6  _XINT3_ISR                            
+0     00081000  _XINT4_ISR                            
+0     0008100a  _XINT5_ISR                            
+0     00081014  _VCU_ISR                              
+0     0008101e  _FPU_OVERFLOW_ISR                     
+0     00081028  _FPU_UNDERFLOW_ISR                    
+0     00081032  _IPC0_ISR                             
+0     0008103c  _IPC1_ISR                             
+0     00081046  _IPC2_ISR                             
+0     00081050  _IPC3_ISR                             
+0     0008105a  _EPWM9_TZ_ISR                         
+0     00081064  _EPWM10_TZ_ISR                        
+0     0008106e  _EPWM11_TZ_ISR                        
+0     00081078  _EPWM12_TZ_ISR                        
+0     00081082  _EPWM9_ISR                            
+0     0008108c  _EPWM10_ISR                           
+0     00081096  _EPWM11_ISR                           
+0     000810a0  _EPWM12_ISR                           
+0     000810aa  _SD1_ISR                              
+0     000810b4  _SD2_ISR                              
+0     000810be  _SPIC_RX_ISR                          
+0     000810c8  _SPIC_TX_ISR                          
+0     000810d2  _UPPA_ISR                             
+0     000810dc  _USBA_ISR                             
+0     000810e6  _ADCC_EVT_ISR                         
+0     000810f0  _ADCC2_ISR                            
+0     000810fa  _ADCC3_ISR                            
+0     00081104  _ADCC4_ISR                            
+0     0008110e  _ADCD_EVT_ISR                         
+0     00081118  _ADCD2_ISR                            
+0     00081122  _ADCD3_ISR                            
+0     0008112c  _ADCD4_ISR                            
+0     00081136  _EMIF_ERROR_ISR                       
+0     00081140  _RAM_CORRECTABLE_ERROR_ISR            
+0     0008114a  _FLASH_CORRECTABLE_ERROR_ISR          
+0     00081154  _RAM_ACCESS_VIOLATION_ISR             
+0     0008115e  _SYS_PLL_SLIP_ISR                     
+0     00081168  _AUX_PLL_SLIP_ISR                     
+0     00081172  _CLA_OVERFLOW_ISR                     
+0     0008117c  _CLA_UNDERFLOW_ISR                    
+0     00081186  _PIE_RESERVED_ISR                     
+0     00081190  _EMPTY_ISR                            
+0     0008119d  _NOTUSED_ISR                          
+0     00081232  _CAN_initModule                       
+0     00081245  _CAN_setBitRate                       
+0     00081289  _CAN_setBitTiming                     
+0     000812bb  _CAN_clearInterruptStatus             
+0     000812e9  _CAN_setupMessageObject               
+0     000813a1  _CAN_sendMessage                      
+0     000813e8  _CAN_sendMessage_16bit                
+0     0008142f  _CAN_sendMessage_32bit                
+0     00081476  _CAN_sendMessage_updateDLC            
+0     00081503  _CAN_sendRemoteRequestMessage         
+0     00081537  _CAN_readMessage                      
+0     00081588  _CAN_readMessageWithID                
+0     000815bb  _CAN_transferMessage                  
+0     00081601  _CAN_clearMessage                     
+0     00081623  _CAN_disableMessageObject             
+0     00081645  _CAN_disableAllMessageObjects         
+0     00081672  _InitSysCtrl                          
+0     00081692  _InitPeripheralClocks                 
+0     00081716  _DisablePeripheralClocks              
+0     0008172e  _SeizeFlashPump                       
+0     0008173d  _ReleaseFlashPump                     
+0     00081747  _ServiceDog                           
+0     00081755  _DisableDog                           
+0     00081763  _InitSysPll                           
+0     00081951  _InitAuxPll                           
+0     00081a40  _CsmUnlock                            
+0     00081a61  _SysIntOsc1Sel                        
+0     00081a71  _SysIntOsc2Sel                        
+0     00081a85  _SysXtalOscSel                        
+0     00081a95  _AuxIntOsc2Sel                        
+0     00081a9f  _AuxXtalOscSel                        
+0     00081aab  _AuxAuxClkSel                         
+0     00081ab5  _IDLE                                 
+0     00081abe  _STANDBY                              
+0     00081ac9  _HALT                                 
+0     00081ae2  _HIB                                  
+0     00081aff  _ConfigureTMXAnalogTrim               
+0     00081b1c  _IPCLiteLtoRGetResult                 
+0     00081b37  _IPCLiteLtoRDataRead                  
+0     00081b5a  _IPCLiteLtoRSetBits                   
+0     00081b84  _IPCLiteLtoRSetBits_Protected         
+0     00081bae  _IPCLiteLtoRClearBits                 
+0     00081bd8  _IPCLiteLtoRClearBits_Protected       
+0     00081c02  _IPCLiteLtoRDataWrite                 
+0     00081c27  _IPCLiteLtoRDataWrite_Protected       
+0     00081c4c  _IPCLiteLtoRFunctionCall              
+0     00081c68  _IPCLiteReqMemAccess                  
+0     00081c8c  _IPCLiteRtoLDataRead                  
+0     00081cb3  _IPCLiteRtoLSetBits                   
+0     00081ce1  _IPCLiteRtoLSetBits_Protected         
+0     00081d12  _IPCLiteRtoLClearBits                 
+0     00081d42  _IPCLiteRtoLClearBits_Protected       
+0     00081d75  _IPCLiteRtoLDataWrite                 
+0     00081da2  _IPCLiteRtoLDataWrite_Protected       
+0     00081dd2  _IPCLiteRtoLFunctionCall              
+0     00081def  _DelayLoop                            
+0     00081df6  _c2000_flash_init                     
+0     00081e0f  _initSetGPIOIPC                       
+0     00081e9e  _setGPIOForCPU2                       
+0     00081ef1  _setInXBARForCPU2                     
+0     00081f5a  _setOutXBARForCPU2                    
+0     00081fc7  _setEpwmXBARForCPU2                   
+0     0008201f  _setCLBXBARForCPU2                    
+0     00082072  _setSyncSocRegsForCPU2                
+0     00082091  _InitGpio                             
+0     000820d1  _GPIO_SetupPinMux                     
+0     0008215d  _GPIO_SetupPinOptions                 
+0     000821f1  _GPIO_SetupLock                       
+0     0008221a  _GPIO_SetupXINT1Gpio                  
+0     00082224  _GPIO_SetupXINT2Gpio                  
+0     0008222e  _GPIO_SetupXINT3Gpio                  
+0     00082238  _GPIO_SetupXINT4Gpio                  
+0     00082242  _GPIO_SetupXINT5Gpio                  
+0     0008224c  _GPIO_EnableUnbondedIOPullupsFor176Pin
+0     00082265  _GPIO_EnableUnbondedIOPullupsFor100Pin
+0     0008228a  _GPIO_EnableUnbondedIOPullups         
+0     000822a0  _GPIO_ReadPin                         
+0     000822b7  _GPIO_WritePin                        
+0     00082301  _DMA_configAddresses                  
+0     0008231d  _DMA_configBurst                      
+0     0008232f  _DMA_configTransfer                   
+0     00082345  _DMA_configWrap                       
+0     00082363  _DMA_configMode                       
+0     000823f7  _DMA_configChannel                    
+0     0008245d  _CPU02toCPU01IPC0IntHandler           
+0     00082562  _init_board                           
+0     00082647  _init_eCAN_B                          
+0     000826b8  _InitCpuTimers                        
+0     000826f9  _ConfigCpuTimer                       
+0     00082734  _configureTimer0                      
+0     00082771  _stopTimer0                           
+0     00082776  _enableTimer0Interrupt                
+0     00082780  _disableTimer0Interrupt               
+0     00082798  _restoreTimer0Interrupt               
+0     000827ce  _StartDMA                             
+0     000827d3  _initDMA_ch1                          
+0     00082808  _rt_OneStep                           
+0     0008281c  _main                                 
+0     00082869  _c_int00                              
+0     000828bf  _TINT0_isr                            
+0     00082903  _config_ePWM_GPIO                     
+0     00082916  _config_ePWM_TBSync                   
+0     00082926  _config_ePWMSyncSource                
+0     00082934  C$$EXIT                               
+0     00082934  _abort                                
+0     00082936  _exit                                 
+0     0008295d  _InitPieCtrl                          
+0     0008297c  _EnableInterrupts                     
+0     00082985  _InitPieVectTable                     
+0     000829ab  _copy_in                              
+0     000829cf  _memcpy                               
+0     000829ec  _globalInterruptEnable                
+0     000829f8  _globalInterruptDisable               
+0     00082a00  __args_main                           
+0     00082a12  __register_unlock                     
+0     00082a16  __register_lock                       
+0     00082a1a  __nop                                 
+0     00082a23  _memcpy_fast                          
+0     00082a2a  _memset                               
+0     00082a31  __system_pre_init                     
+0     00082a33  __system_post_cinit                   
+0     00082a34  ___cinit__                            
+0     00082a34  ___etext__                            
+0     00082a34  cinit                                 
+0     00082a34  etext                                 
+0     00084514  _PieVectTableInit                     
+0     000846d4  _racecar_shiftlight_M                 
 1     00000122  __stack                               
 1     00000522  __STACK_END                           
 1     00000b00  _AdcaResultRegs                       
@@ -1793,26 +1793,26 @@ page  address   name
 1     00007c00  _GpioCtrlRegs                         
 1     00007f00  _GpioDataRegs                         
 1     0000e000  _racecar_shiftlight_P                 
-1     0000ee26  _CpuTimer0                            
-1     0000ee2e  _CpuTimer1                            
-1     0000ee36  _CpuTimer2                            
-1     0000ee3e  __lock                                
-1     0000ee40  _duty_cycle_table                     
-1     0000efcc  _CAN_DATATYPE_GROUND                  
-1     0000efdc  _ErrorFlag                            
-1     0000efde  _mwInitStart                          
-1     0000efe0  _mwInitEnd                            
-1     0000efe2  ___TI_enable_exit_profile_output      
-1     0000efe4  ___TI_cleanup_ptr                     
-1     0000efe6  ___TI_dtors_ptr                       
-1     0000efe8  _IsrOverrun                           
-1     0000efea  _stopRequested                        
-1     0000efeb  _runModel                             
-1     0000efec  __unlock                              
-1     0000efee  _GPIO_oneTimeInit                     
-1     0000efef  _MW_InterruptDisableLock              
-1     0000f002  _racecar_shiftlight_DW                
-1     0000f040  _racecar_shiftlight_B                 
+1     0000faa6  _CpuTimer0                            
+1     0000faae  _CpuTimer1                            
+1     0000fab6  _CpuTimer2                            
+1     0000fabe  __lock                                
+1     0000fac0  _duty_cycle_table                     
+1     0000fc4c  _CAN_DATATYPE_GROUND                  
+1     0000fc5c  _ErrorFlag                            
+1     0000fc5e  _mwInitStart                          
+1     0000fc60  _mwInitEnd                            
+1     0000fc62  ___TI_enable_exit_profile_output      
+1     0000fc64  ___TI_cleanup_ptr                     
+1     0000fc66  ___TI_dtors_ptr                       
+1     0000fc68  _IsrOverrun                           
+1     0000fc6a  _stopRequested                        
+1     0000fc6b  _runModel                             
+1     0000fc6c  __unlock                              
+1     0000fc6e  _GPIO_oneTimeInit                     
+1     0000fc6f  _MW_InterruptDisableLock              
+1     0000fc82  _racecar_shiftlight_DW                
+1     0000fcc0  _racecar_shiftlight_B                 
 1     00047000  _Emif1Regs                            
 1     00047800  _Emif2Regs                            
 1     00048000  _CanaRegs                             
