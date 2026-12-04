@@ -63,7 +63,7 @@ stateDiagram-v2
     [*] --> Startup
     Startup --> Neutral: After 3 s
     Neutral --> Wait: Pedal pressed
-    Wait --> Search: Pedal released at 5 m/s or faster
+    Wait --> Search: Pedal released at 5 km/h or faster
     Search --> Engaged: A gear range matches
     Search --> Wait: Pedal pressed
     Search --> Neutral: After 200 ms without a match
@@ -71,7 +71,7 @@ stateDiagram-v2
     Engaged --> Search: Ratio leaves the selected range
 ```
 
-The diagram uses debounced pedal states. The **5 m/s (18 km/h)** gate applies when the chart moves from waiting for clutch release into gear detection. Each `In_First` through `In_Sixth` state under `Gear_Out` supplies the corresponding gear number. When the estimate leaves the selected range, the chart clears the output to `0` and searches again. The **200 ms search window** starts on entry to `Clutch_In` and is separate from clutch debounce.
+The diagram uses debounced pedal states. The **5 km/h** gate applies when the chart moves from waiting for clutch release into gear detection. Each `In_First` through `In_Sixth` state under `Gear_Out` supplies the corresponding gear number. When the estimate leaves the selected range, the chart clears the output to `0` and searches again. The **200 ms search window** starts on entry to `Clutch_In` and is separate from clutch debounce.
 
 ### Drive the seven-segment display
 
