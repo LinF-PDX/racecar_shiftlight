@@ -16,7 +16,7 @@ flowchart LR
     BRIGHTNESS --> DISPLAY
 ```
 
-The four receive blocks use `CAN_B` at 500 kbit/s with standard 11-bit IDs. Each receive block triggers a function-call subsystem that decodes its frame using the signal layout in the DBC. [Acura ILX CAN database](../acura_ilx_2013.dbc)
+The four receive blocks use `CAN_B` at 500 kbit/s with standard 11-bit IDs. Each receive block triggers a function-call subsystem that decodes its frame using the signal layout in the DBC. [Acura ILX CAN database](acura_ilx_2013.dbc)
 
 | CAN ID | Signal | Used for |
 | --- | --- | --- |
@@ -121,7 +121,7 @@ The saved model and generated firmware use the **R2023b** toolchain on Windows.
    open_system('racecar_shiftlight')
    ```
 
-3. If the checkout has moved, point the `CAN Unpack1` block in each of the four CAN function-call subsystems at the DBC in the repository root. The saved blocks use an absolute path. [CAN database](../acura_ilx_2013.dbc)
+3. Keep `src` as MATLAB’s current folder while opening and building the model. The four `CAN Unpack1` blocks reference the DBC by filename, so it resolves from the same folder as the model. [CAN database](acura_ilx_2013.dbc)
 4. Check **Model Settings → Hardware Implementation** for the F28379D LaunchPad and `c28xCPU1`. To compile only, set **Target Hardware Resources → Build options → Build action** to **Build** and press **Ctrl+B**. To deploy to a connected LaunchPad, use **Hardware → Build, Deploy & Start**. [MathWorks build options](https://www.mathworks.com/help/ti-c2000/ref/sect-hw-imp-pane-c28x-build-options.html) · [LaunchPad deployment](https://www.mathworks.com/help/ti-c2000/ug/getting-started-with-C2000-example.html)
 
 Build from the `.slx` to regenerate the local tool and source paths. The checked-in C build reports model revision `1.103`, and the saved model is revision `1.104`. [Generated makefile](racecar_shiftlight_ert_rtw/racecar_shiftlight.mk)
