@@ -2,7 +2,7 @@
 
 The **Rev 1.0 display PCB** carries fourteen WS2812B RGB LEDs and a single-digit seven-segment gear indicator. A separate TI F28379D LaunchPad supplies the display control signals. The board accepts a regulated 5 V supply at `J1` and shares ground with the controller. Vehicle CAN connects through the external controller interface. [Altium project](racecar_shiftlight.PrjPcb) · [Schematic PDF](racecar_shiftlight_schematic_pdf.pdf) · [Firmware documentation](../src/README.md)
 
-![Hand-assembled shift-light PCB above an unpopulated board](images/pcb_actual.png)
+![Hand-assembled shift-light PCB above an unpopulated board](../media/images/pcb_actual.png)
 
 *Rev 1.0 hardware. The hand-assembled display board is shown above a bare PCB.*
 
@@ -72,11 +72,11 @@ One channel of `U17` pulls the decoder's active-low blanking input, `BL_n`, to g
 
 The board is **127 × 25.4 mm** with top and bottom copper layers. The top side places the RGB LEDs in two banks of seven, with the gear digit between them. LED centers are spaced **7 mm** apart within each bank. The two terminal blocks and seven segment resistors are placed on the bottom side. [PCB layout](PCB1.PcbDoc)
 
-![Altium 3D view of the PCB component placement](images/pcb_assembled.png)
+![Altium 3D view of the PCB component placement](../media/images/pcb_assembled.png)
 
 *Altium 3D view showing the LED banks, central display footprint, and decoder circuitry.*
 
-![Altium routing view showing both copper layers from the top](images/pcb_top.png)
+![Altium routing view showing both copper layers from the top](../media/images/pcb_top.png)
 
 *Top view of the routing, with top copper in red and bottom copper in blue.*
 

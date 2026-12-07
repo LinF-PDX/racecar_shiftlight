@@ -1,0 +1,5 @@
+# macOS
+.DS_Store
+
+# Demo videos are hosted as GitHub attachments, not committed
+media/videos/
