@@ -49,7 +49,7 @@ See the [firmware README](src/README.md) for the gear-ratio math, state machine 
 
 ![Hand-assembled Rev 1.0 PCB above a bare board](media/images/pcb_actual.png)
 
-**3. Bench bring-up.** Power-on self-test: the LED sweep and the `8` on the gear digit.
+**3. Bench bring-up.** Power-on self-test: the LED RGB sweep.
 
 https://github.com/user-attachments/assets/1af7eb67-335d-4154-9b45-db1dd71cfcd4
 
