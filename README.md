@@ -14,7 +14,7 @@ https://github.com/user-attachments/assets/9fa75653-f056-4ed5-aac5-50d2457ea57b
 
 ## Highlights
 
-- **Custom PCB (Altium):** a 2-layer, 127 × 25 mm display board with 14 WS2812B RGB LEDs and a 7-segment gear digit. The digit is driven through a BCD decoder with 3.3 V → 5 V level shifting and PWM dimming.
+- **Custom PCB (Altium):** a 2-layer, 127 × 25.4 mm display board with 14 WS2812B RGB LEDs and a 7-segment gear digit. The digit is driven through a BCD decoder with 3.3 V → 5 V level shifting and PWM dimming.
 - **CAN bus decoding:** engine RPM, front wheel speeds, the clutch switch and low-beam status are decoded from the car's 500 kbit/s CAN bus using a DBC file.
 - **Model-based firmware:** the logic is a Simulink and Stateflow model, which Embedded Coder turns into C for a TI C2000 microcontroller.
 - **Zero-CPU LED driver:** DMA streams a precomputed bit pattern into an ePWM compare register. This generates the WS2812B's timing-critical ~800 kHz serial protocol without bit-banging.
@@ -34,7 +34,7 @@ flowchart LR
 ```
 
 - **Shift light:** LEDs light in pairs from the outside in. The first pair turns on at 5,400 RPM, and another pair is added every 200 RPM up to 6,600 RPM. At 6,800 RPM and above, the whole bar flashes red.
-- **Gear indicator:** the firmware estimates the gearbox ratio as engine RPM ÷ (front-wheel RPM × final-drive ratio) and matches it against a window for each of gears 1–6. A Stateflow state machine starts looking for a gear only after the clutch pedal is released above 5 km/h, and it debounces the clutch switch for 200 ms. The digit is blank in neutral and while the clutch is pressed. It shows `8` during the 3-second power-on self-test.
+- **Gear indicator:** the firmware estimates the gearbox ratio as engine RPM ÷ (front-wheel RPM × final-drive ratio) and matches it against a window for each of gears 1–6. A Stateflow state machine starts looking for a gear only after the clutch pedal is released at 5 km/h or faster, and it debounces the clutch switch for 200 ms. The digit is blank in neutral and while the clutch is pressed. It shows `8` during the 3-second power-on self-test.
 - **Day and night modes:** with the low beams on, the LEDs switch to a dimmer, all-red pattern. The gear digit dims from 60% to 10% on-time.
 
 See the [firmware README](src/README.md) for the gear-ratio math, state machine and LED timing. See the [electrical README](racecar_shiftlight_altium/README.md) for the schematic walkthrough and connector pinout.
@@ -73,7 +73,7 @@ The enclosure holds the LaunchPad, and the display PCB is screwed on as its fron
 
 ## Building it
 
-Rebuilding the firmware requires MATLAB/Simulink R2023b with Stateflow, Embedded Coder and the C2000 Microcontroller Blockset, plus TI Code Composer Studio. The [firmware README](src/README.md#development-setup) lists exact versions, build steps and bench checks. Editing the PCB requires Altium Designer.
+Rebuilding the firmware requires MATLAB/Simulink R2023b with Stateflow, Vehicle Network Toolbox, Embedded Coder and the C2000 Microcontroller Blockset, plus TI Code Composer Studio. The [firmware README](src/README.md#development-setup) lists exact versions, build steps and bench checks. Editing the PCB requires Altium Designer.
 
 ## License
 
