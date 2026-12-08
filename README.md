@@ -2,7 +2,7 @@
 
 An F1-style LED shift light and gear-position display for the **2013–2015 Acura ILX 6-speed manual / Honda Civic Si**. It connects to the car's CAN bus and reads engine RPM, wheel speeds, clutch and headlight status, so no extra sensors are needed.
 
-![Shift light in its 3D-printed enclosure: display PCB on the front, TI LaunchPad inside](media/images/rev1_prototype.jpg)
+![Finished shift light: display PCB as the front panel of the 3D-printed enclosure](media/images/enclosure.jpg)
 
 **Status:** Rev 1.0 hardware is built and running in the car. The PCB was designed in Altium, fabricated and hand-assembled. The firmware runs on a TI F28379D LaunchPad that sits inside the 3D-printed enclosure.
 
@@ -66,7 +66,9 @@ https://github.com/user-attachments/assets/1af7eb67-335d-4154-9b45-db1dd71cfcd4
 
 ## Enclosure
 
-The enclosure holds the LaunchPad, and the display PCB is screwed on as its front panel.
+The enclosure holds the LaunchPad, and the display PCB is screwed on as its front panel. A cut-out in the side gives access to the LaunchPad's USB port for power and programming.
+
+![Enclosure with the lid off, showing the LaunchPad wired to the back of the display PCB](media/images/rev1_prototype.jpg)
 
 - **Print files (STL):** [enclosure body](mechanical/racecar_shiftlight_enclosure_v3.stl) · [lid](mechanical/racecar_shiftlight_lid_v3.stl)
 - **Reference models (STEP):** [display PCB](mechanical/racecar_shiftlight_pcb/racecar_shiftlightPCB.step) · [TI F28379D LaunchPad](mechanical/ti_launchpad/LAUNCHXL-F28379D.STEP) (third-party model from Texas Instruments)
