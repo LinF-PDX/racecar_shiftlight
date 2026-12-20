@@ -2,7 +2,7 @@
 
 An F1-style LED shift light and gear-position display for the **2013–2015 Acura ILX 6-speed manual / Honda Civic Si**. It connects to the car's CAN bus and reads engine RPM, wheel speeds, clutch and headlight status, so no extra sensors are needed.
 
-![Finished shift light: display PCB as the front panel of the 3D-printed enclosure](media/images/enclosure.jpg)
+![Shift light installed on the dash above the instrument cluster, running its startup self-test](media/images/in_car_mount.jpg)
 
 **Status:** Rev 1.0 hardware is built and running in the car. The PCB was designed in Altium, fabricated and hand-assembled. The firmware runs on a TI F28379D LaunchPad that sits inside the 3D-printed enclosure.
 
@@ -10,7 +10,17 @@ An F1-style LED shift light and gear-position display for the **2013–2015 Acur
 
 ## Demo
 
+**Startup self-test:** the LED sweep and `8` on the gear digit when the car is switched on.
+
+https://github.com/user-attachments/assets/5fb0434b-82d2-4e1b-b71a-ea4ccb7d0e82
+
+**Day mode:** the full-color shift light fills toward redline, and the gear digit tracks each shift.
+
 https://github.com/user-attachments/assets/9fa75653-f056-4ed5-aac5-50d2457ea57b
+
+**Night mode:** with the low beams on, the LEDs switch to dim red and the gear digit dims.
+
+https://github.com/user-attachments/assets/91a65b4f-7c79-43d4-9a49-4a9335c77c23
 
 ## Highlights
 
@@ -53,7 +63,12 @@ See the [firmware README](src/README.md) for the gear-ratio math, state machine 
 
 https://github.com/user-attachments/assets/1af7eb67-335d-4154-9b45-db1dd71cfcd4
 
-**4. Enclosure and in-car testing.** The LaunchPad and display PCB were packaged in the printed enclosure (photo at top) and tested on the road ([demo](#demo)).
+**4. Enclosure and installation.** The LaunchPad and display PCB were packaged in the printed enclosure, mounted on the dash in the driver's line of sight, and tested on the road ([demo](#demo)).
+
+<p>
+  <img src="media/images/driver_view.jpg" width="49%" alt="Driver's view of the shift light mounted on the dash above the steering wheel">
+  <img src="media/images/outside2.jpg" width="49%" alt="Rear of the enclosure on the dash, seen through the windshield, with the wiring harness">
+</p>
 
 ## Repository layout
 
@@ -61,16 +76,20 @@ https://github.com/user-attachments/assets/1af7eb67-335d-4154-9b45-db1dd71cfcd4
 | --- | --- | --- |
 | [`racecar_shiftlight_altium/`](racecar_shiftlight_altium) | Schematic, PCB layout, [schematic PDF](racecar_shiftlight_altium/racecar_shiftlight_schematic_pdf.pdf) | Altium Designer (the PDF opens anywhere) |
 | [`src/`](src) | Simulink model, CAN database (`.dbc`), LED pattern script, auto-generated C code | MATLAB / Simulink R2023b + TI Code Composer Studio |
-| [`mechanical/`](mechanical) | Enclosure and lid (STL), PCB and LaunchPad models (STEP) | Any slicer or CAD viewer |
+| [`mechanical/`](mechanical) | Enclosure and lid (STL for printing, STEP for editing), PCB and LaunchPad models (STEP) | Any slicer or CAD viewer |
 | [`media/`](media) | Photos and renders used in these READMEs | Any image viewer |
 
 ## Enclosure
 
 The enclosure holds the LaunchPad, and the display PCB is screwed on as its front panel. A cut-out in the side gives access to the LaunchPad's USB port for power and programming.
 
-![Enclosure with the lid off, showing the LaunchPad wired to the back of the display PCB](media/images/rev1_prototype.jpg)
+<p>
+  <img src="media/images/enclosure.jpg" width="49%" alt="Closed enclosure with the display PCB as the front panel">
+  <img src="media/images/rev1_prototype.jpg" width="49%" alt="Enclosure with the lid off, showing the LaunchPad wired to the back of the display PCB">
+</p>
 
 - **Print files (STL):** [enclosure body](mechanical/racecar_shiftlight_enclosure_v3.stl) · [lid](mechanical/racecar_shiftlight_lid_v3.stl)
+- **Editable CAD (STEP):** [enclosure body](mechanical/racecar_shiftlight_enclosure_v3.stp) · [lid](mechanical/racecar_shiftlight_lid_v3.stp)
 - **Reference models (STEP):** [display PCB](mechanical/racecar_shiftlight_pcb/racecar_shiftlightPCB.step) · [TI F28379D LaunchPad](mechanical/ti_launchpad/LAUNCHXL-F28379D.STEP) (third-party model from Texas Instruments)
 
 ## Building it
